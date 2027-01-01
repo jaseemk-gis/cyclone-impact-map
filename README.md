@@ -7,7 +7,7 @@ A web map of the impact of two cyclones in 2025, district by district: Cyclone D
 ## About the project
 I researched and compiled the original district data, and developed interactive Felt-based impact and response maps for cyclone events across India and Sri Lanka, including Cyclone Montha, integrating spatial and text-based data to show damage and response.
 
-This free version was rebuilt with Leaflet with the help of AI, which also helped check the figures against published sources.
+Idea and design decisions: Jaseem K. The UI and code were created with the help of AI. AI also helped check the figures against published sources.
 
 ## Features
 - Choose Montha or Ditwah on the world map, or with the switch on the map, to zoom in smoothly to its districts
