@@ -10,7 +10,9 @@ I researched and compiled the original district data, and developed interactive 
 This free version was rebuilt with Leaflet with the help of AI, which also helped check the figures against published sources.
 
 ## Features
-- Choose a cyclone on the world map to zoom in smoothly to its districts
+- Choose Montha or Ditwah on the world map, or with the switch on the map, to zoom in smoothly to its districts
+- Only the chosen cyclone's path, districts and figures are shown
+- Ditwah shows Sri Lanka and India in one view, with separate totals for each country
 - Satellite background, with a switch to natural terrain
 - Hover over a district, or tap it on a phone, to see people affected, deaths, damaged homes, crops and other losses
 - Colour the map by different measures
@@ -32,7 +34,7 @@ Leaflet, JavaScript, HTML and CSS. The original maps were made in Felt.
 ## About the data
 - Sri Lankan figures are as of 11 December 2025. People and families affected in Gampaha are as of 5 December (the 11 December report lists 888 people).
 - India's figures are early and partial, mostly from October to December 2025.
-- Ditwah's figures for India are kept separate from Sri Lanka's totals. Its cattle and home losses in India were reported only for the whole of Tamil Nadu.
+- Ditwah's figures for India are never added to Sri Lanka's. Deaths and flooded farmland share one colour scale across both countries. The other measures were published for one country only. Its cattle and home losses in India were reported only for the whole of Tamil Nadu.
 - The cyclone path shows only the storm's centre. Rain, floods and landslides reached much further, as Sri Lanka's [Post-Disaster Needs Assessment](http://www.dmc.gov.lk/images/pdfs/PDNA_Executive%20Summary_Final_Published_on_%2021_May.pdf) describes.
 - Rainfall is the wettest place reported in each district, not the district average.
 - "No data" means no published figure was found, not that there was no damage. "At least" means the source gave a minimum or covered only part of the district.

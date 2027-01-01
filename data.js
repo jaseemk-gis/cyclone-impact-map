@@ -273,7 +273,7 @@ const EVENTS = [
     intro: "After Sri Lanka, the storm moved up along the Tamil Nadu coast and brought very heavy rain.",
     path: "The green line shows the storm's centre. Heavy rain reached well inland.",
     pathSource: "imdd",
-    warning: "These figures are for India only. Sri Lanka has its own map and its own totals.\nRainfall is mostly from the India Meteorological Department. It is the wettest place reported in each district, not the district average. Other figures are from news reports, mostly quoting Tamil Nadu's disaster management minister on 30 November and 2 December 2025. Each one links to its source.\n\"No data\" means no published figure was found, not that there was no damage.\nOn 30 November the minister said about 57,000 hectares of farmland were affected in the delta districts. Only the districts named in the reports have a figure here, so the total is lower.\nCattle and homes were reported for the whole of Tamil Nadu, not by district.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.\nCyclone path: 21 positions from India Meteorological Department bulletins and its journal, Mausam.",
+    warning: "These figures are for India only. They are not added to Sri Lanka's totals.\nRainfall is mostly from the India Meteorological Department. It is the wettest place reported in each district, not the district average. Other figures are from news reports, mostly quoting Tamil Nadu's disaster management minister on 30 November and 2 December 2025. Each one links to its source.\n\"No data\" means no published figure was found, not that there was no damage.\nOn 30 November the minister said about 57,000 hectares of farmland were affected in the delta districts. Only the districts named in the reports have a figure here, so the total is lower.\nCattle and homes were reported for the whole of Tamil Nadu, not by district.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.",
     empty: "No data for this area.",
     start: "Nagappattinam",
     legendTitle: "District Impact",
@@ -615,5 +615,34 @@ const EVENTS = [
         source: {rain: "imdm"}
       }
     }
+  }
+];
+
+// What people choose on the map. "parts" are the ids above. Each country keeps its own totals, measures and sources.
+const CYCLONES = [
+  {
+    id: "ditwah",
+    parts: ["ditwah", "ditwah-india"],
+    short: "Cyclone Ditwah",
+    button: "Ditwah",
+    dates: "26 November to 3 December 2025",
+    at: [9.6, 80.4],
+    side: "down",
+    lineName: "State and province boundaries",
+    labelZoom: 5.9,
+    title: "Cyclone Ditwah",
+    intro: "The storm crossed Sri Lanka's east side from 27 to 29 November 2025, then moved up along India's Tamil Nadu coast.",
+    path: "The green line shows the storm's centre. Rain, floods and landslides reached much further.",
+    pathSource: "pdna",
+    start: "Kandy",
+    metrics: ["deaths", "crops", "people", "missing", "housesFull", "rain", "camps"],
+    labels: {"crops": "Farmland flooded"},
+    hints: {"crops": "Paddy land only in Sri Lanka."}
+  },
+  {
+    id: "montha",
+    parts: ["montha"],
+    short: "Cyclone Montha",
+    button: "Montha"
   }
 ];

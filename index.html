@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Interactive Cyclone Impact Map</title>
-<meta name="claude:search" content="Interactive cyclone impact map. The dashboard opens on a world map with Cyclone Ditwah in Sri Lanka and India and Cyclone Montha in India. Click one to zoom to its districts and see the cyclone track. Hover over or tap an area to read people affected, deaths, missing, houses, animals and money lost, with sources. Has layers to switch on and off, and a District Impact legend. Also known as a choropleth or cyclone loss map.">
+<meta name="claude:search" content="Interactive cyclone impact map, also known as a choropleth or cyclone loss map. Opens on a world satellite map with Cyclone Ditwah (Sri Lanka and India) and Cyclone Montha (India). Choose one to see its track and the deaths, people affected, houses, crops, animals and rainfall in each district, with sources. Switches between satellite and terrain.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap">
@@ -24,9 +24,9 @@ main{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;height:100vh;h
 aside,#side{background:var(--bg);padding:20px;margin:12px;border-radius:12px;box-shadow:0 4px 18px #0a252e40;overflow:auto}#side{margin-right:0}aside{margin-left:0;align-self:start;max-height:calc(100% - 24px)}
 aside{border-top:4px solid var(--act)}aside label{font-weight:600}select{background:var(--tile)}aside h2{margin:16px 0 8px}dl{margin:14px 0;display:grid}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 dt{color:var(--soft)}dd{margin:0;font-weight:600}dd p{font-weight:400;font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:3px}dd .via{font-size:13px;margin-top:4px}dd.no{font-weight:400;color:var(--soft)}
-#warn{white-space:pre-line;max-width:75ch;margin:10px 0 16px}.note{margin:12px 0;padding:10px 12px;border-radius:8px;background:#fff0c9}.src{font-size:14px;color:var(--soft)}.src a{display:block;padding:5px 0}
+.note{margin:12px 0;padding:10px 12px;border-radius:8px;background:#fff0c9}.src{font-size:14px;color:var(--soft)}.src a{display:block;padding:5px 0}
 #sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}#sum:empty{display:none}#sum>div{background:var(--tile);border-radius:8px;padding:10px 12px;border-left:3px solid var(--act)}#sum a{display:block;font-size:13px}#sum b{display:block;font:800 21px/1.1 "Red Hat Display",system-ui,sans-serif}#sum span{font-size:14px;color:var(--soft)}
-#rank{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}#rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;width:100%;border:0;border-radius:6px;padding:6px 8px!important;text-align:left;min-height:44px;align-content:center}#rank button:hover,#rank button[aria-current=true]{background:var(--tint)}#rank u{grid-column:1/-1;height:6px;border-radius:3px;text-decoration:none}#rank span{font-weight:400}
+#sum h3,#metrics h3,#rank h3{grid-column:1/-1;flex-basis:100%;margin:6px 0 0;font:600 15px/1.3 "Red Hat Text",system-ui,sans-serif}#sum h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#sum h3 small{font-weight:400;color:var(--soft);font-size:13.5px}#rank h3{margin:12px 0 2px}#cards h3{font:600 15px/1.3 "Red Hat Text",system-ui,sans-serif;margin:12px 0 -4px}.tag{display:inline-block;background:var(--tint);color:var(--ink);font-weight:600;font-size:13.5px;border-radius:5px;padding:2px 9px;margin-top:14px}.tag+h2{margin-top:6px}.warn{white-space:pre-line;max-width:75ch;margin:6px 0 16px}section h3{margin:16px 0 0;font-size:17px}body.world .part{display:none}.part{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}#side #toworld{width:100%;background:var(--head);border-color:var(--head);color:#fff}@media(min-width:1001px){#back{display:none}}#rank{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}#rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;width:100%;border:0;border-radius:6px;padding:6px 8px!important;text-align:left;min-height:44px;align-content:center}#rank button:hover,#rank button[aria-current=true]{background:var(--tint)}#rank u{grid-column:1/-1;height:6px;border-radius:3px;text-decoration:none}#rank span{font-weight:400}
 .key{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.key small{display:block;font-size:15px;color:var(--soft);margin:2px 0 8px}.key span{display:flex;align-items:center;gap:12px;min-height:31px;line-height:1.25}.key em{font-style:normal;color:var(--soft);margin-left:auto;font-size:14px;white-space:nowrap}
 .key i{width:16px;height:27px;border-radius:3px;border:1px solid var(--edge);flex:none}
 /* Three levels of border: country (dark, thick), state (brown), district (thin, pale). */
@@ -44,10 +44,10 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}dd p{font-weight:400;font-size:
 body.world #back{display:none}#back{position:absolute;z-index:900;left:12px;bottom:46px;background:var(--head);border-color:var(--head);color:#fff;box-shadow:0 2px 8px #0003}
 #cards{display:grid;gap:12px;margin-top:16px}#cards button{display:block;width:100%;text-align:left;padding:14px!important;font-weight:400;line-height:1.4}#cards button:hover{border-color:var(--act);background:var(--tile)}#cards h2{font-size:21px}#cards small{display:block;font-size:14px;color:var(--soft)}#cards span{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#cards span b{display:block;font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif}#cards em{font-style:normal;font-weight:600;color:var(--act)}
 #layers{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#layers label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}#layers input{width:19px;height:19px;margin:0;accent-color:var(--act);flex:none}#title:focus{outline:0}#levels{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:14.5px}#levels span{display:flex;align-items:center;gap:10px;min-height:28px;line-height:1.3}#levels i{width:34px;height:16px;border-radius:3px;flex:none;background:linear-gradient(var(--l1),var(--l1)) center/100% 3px no-repeat var(--lbg)}#levels .s{background:linear-gradient(var(--l2),var(--l2)) center/100% 2px no-repeat var(--lbg)}#levels .d{background:linear-gradient(var(--l3),var(--l3)) center/100% 1px no-repeat var(--lbg)}#levels .p{background:linear-gradient(#1f7a3d,#1f7a3d) center/100% 3px no-repeat #fff}
-#base{position:absolute;z-index:900;right:10px;top:10px;display:flex;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0a252e66}#base button{border:0;border-radius:0;min-height:40px;padding:0 12px;font-size:14px}
-body.world main{grid-template-columns:340px minmax(0,1fr)}body.world aside,body.world .bar,body.world #key,body.world #rank,body.world #layers,body.world #sum,body.world section,body:not(.world) #cards{display:none}.leaflet-tooltip.lab{background:none;box-shadow:none;padding:0;font-size:12px;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;pointer-events:none}.far .lab{display:none}.sat .leaflet-tooltip.day,.sat .leaflet-tooltip.lab.bare{color:#fff;text-shadow:0 0 2px #06202e,0 0 3px #06202e,0 0 4px #06202e,0 0 5px #06202e}
+#base,#storm{position:absolute;z-index:900;right:10px;top:10px;display:flex;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0a252e66}#storm{right:auto;left:10px}.hold button:focus-visible{outline-offset:-3px}#base button,#storm button{border:0;border-radius:0;min-height:40px;padding:0 12px;font-size:14px}
+body.world main{grid-template-columns:340px minmax(0,1fr)}body.world aside,body.world .bar,body.world #key,body.world #rank,body.world #layers,body.world #sum,body.world section,body:not(.world) #cards{display:none}.leaflet-tooltip.lab{background:none;box-shadow:none;padding:0;font-size:12px;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;pointer-events:none}.far .lab{display:none}.sat .leaflet-tooltip.day{color:#fff;text-shadow:0 0 2px #06202e,0 0 3px #06202e,0 0 4px #06202e,0 0 5px #06202e}
 .leaflet-container path.st{fill:var(--land);fill-opacity:0;stroke:var(--l3);stroke-opacity:.5;stroke-width:.6;outline:0}.leaflet-container path.st:is(.b1,.b2,.b3,.b4,.b5,.un){fill-opacity:.88;stroke:var(--edge);stroke-opacity:1;stroke-width:.8}
-path.st.b1{fill:var(--c1)!important}path.st.b2{fill:var(--c2)!important}path.st.b3{fill:var(--c3)!important}path.st.b4{fill:var(--c4)!important}path.st.b5{fill:var(--c5)!important}path.st.un{fill:url(#hatch)!important}
+path.st.b1{fill:var(--c1)!important}path.st.b2{fill:var(--c2)!important}path.st.b3{fill:var(--c3)!important}path.st.b4{fill:var(--c4)!important}path.st.b5{fill:var(--c5)!important}path.st.un{fill:url(#hatch)!important}path.st.na{fill:#fff!important;fill-opacity:.28!important;stroke:#fff!important}html:not(.sat) path.st.na{stroke:var(--edge)!important}.key .na{background:#8d9a90;border-color:#fff;box-shadow:0 0 0 1px var(--line)}
 path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 .un i,i.un{background:repeating-linear-gradient(45deg,var(--c2) 0 2px,var(--land) 2px 6px)}
 .leaflet-tooltip{background:var(--bg);color:var(--ink);border:0;font:600 15px/1.35 "Red Hat Text",system-ui,sans-serif;white-space:normal;width:max-content;max-width:230px}.leaflet-tooltip:before{display:none}
@@ -56,60 +56,50 @@ path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 .pin{width:14px!important;height:14px!important;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{white-space:nowrap}table{background:var(--bg)}th:first-child,td:first-child{padding-left:12px}tr:first-child th{background:var(--head);color:#fff}tr:nth-child(odd){background:var(--tile)}
 summary{color:var(--act);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-@media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{gap:6px}#sum>div{padding:7px 10px}#sum b{font-size:18px}#sum span{font-size:13px}#events{display:none!important}main>#key,main>#rank,main>#layers,#back{bottom:64px}body.world .leaflet-bottom.leaflet-right{right:auto;left:0}body.world .leaflet-bottom.leaflet-right .leaflet-control{float:left;margin-left:10px}body.world .leaflet-bottom.leaflet-right .leaflet-control-attribution{margin-left:0}main>#cards,main>#levels{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.top{margin:-16px -16px 0;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
+@media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{gap:6px}#sum>div{padding:7px 10px}#sum b{font-size:18px}#sum span{font-size:13px}#back{bottom:64px}#part1,#how{display:none}.part{border:0;margin:0;padding:14px 0 0}body.world .leaflet-bottom.leaflet-right{right:auto;left:0}body.world .leaflet-bottom.leaflet-right .leaflet-control{float:left;margin-left:10px}body.world .leaflet-bottom.leaflet-right .leaflet-control-attribution{margin-left:0}main>#sum,main>#key,main>#rank,main>#layers,main>#cards,main>#levels{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.top{margin:-16px -16px 0;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px;align-items:center}#metrics h3{flex:none;margin:0 2px 0 6px;font-size:14px}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
 </style></head><body>
 <main><div id="side"><div class="top"><h1 id="title" tabindex="-1">Interactive Cyclone Impact Map</h1><p id="intro"></p><p id="path"></p></div><div id="sum"></div>
-<div class="bar"><div class="set" id="events" role="group" aria-label="Map to show"></div><div class="set" id="metrics" role="group" aria-label="Colour the map by"></div></div><div id="cards"></div><div class="key" id="key"></div><div id="layers" role="group" aria-label="Map layers"></div><div id="levels"><b>Lines on the map</b><span><i></i>Country border</span><span><i class="s"></i>State or province, when you zoom in</span><span><i class="d"></i>District, when you zoom in closer (Sri Lanka, Andhra Pradesh, Odisha, Tamil Nadu, Telangana)</span><span><i class="p"></i>Path of the storm's centre</span></div><div id="rank"></div></div>
-<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><div id="base" role="group" aria-label="Background"><button type="button" data-k="satellite">Satellite</button><button type="button" data-k="terrain">Terrain</button></div><button type="button" id="back">World map</button></div>
+<div class="part" id="part1"><button type="button" id="toworld">World map</button></div>
+<div class="bar part"><b id="how">Show on map</b><div class="set" id="metrics" role="group" aria-label="Colour the map by"></div></div><div id="cards"></div><div class="key" id="key"></div><div id="layers" role="group" aria-label="Map layers"></div><div id="levels"><b>Lines on the map</b><span><i></i>Country border</span><span><i class="s"></i>State or province, when you zoom in</span><span><i class="d"></i>District, when you zoom in closer (Sri Lanka, Andhra Pradesh, Odisha, Tamil Nadu, Telangana)</span><span><i class="p"></i>Path of the storm's centre</span></div><div id="rank"></div></div>
+<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><div id="storm" role="group" aria-label="Cyclone"></div><div id="base" role="group" aria-label="Background"><button type="button" data-k="satellite">Satellite</button><button type="button" data-k="terrain">Terrain</button></div><button type="button" id="back">World map</button></div>
 <aside><label for="pick" id="ask"></label><select id="pick"></select><div id="card" aria-live="polite"></div></aside></main>
-<section><h2>About the data</h2><p id="warn"></p><details><summary>Show every figure as a table</summary><div class="scroll"><table id="table"></table></div></details></section>
+<section><h2>About the data</h2><div id="warn"></div><details><summary>Show every figure as a table</summary><div id="tables"></div></details></section>
 <script src="vendor/leaflet.js"></script><script src="world.js"></script><script src="tracks.js"></script><script src="data.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const LABEL = {people: 'People affected', families: 'Families affected', evacuated: 'Evacuated', missing: 'Missing', centres: 'Safety centres', centreFamilies: 'Families in centres', centrePeople: 'People in centres', level: 'How badly hit', deaths: 'Deaths', animals: 'Animals lost', houses: 'Houses', housesFull: 'Houses destroyed', housesPart: 'Houses partly damaged', crops: 'Crops', injuries: 'Injuries', horti: 'Fruit and vegetables', roads: 'Roads damaged', power: 'Power cuts', camps: 'Relief camps', medical: 'Medical camps', control: 'Control rooms', rain: 'Highest rainfall', loss: 'Financial loss', other: 'Other losses', money: 'Money lost'};
-const BASE = {...LABEL};
-const LEVELS = ['', 'Heavy rain only', 'Damage, no deaths reported', 'Deaths and heavy losses'];
-const LEVEL_BIN = [0, 1, 2, 4];
-const fmt = n => n.toLocaleString('en-IN', {maximumFractionDigits: 4});
 let ev, metric, picked, names, paths, layer;
-const num = n => n.toLocaleString(ev.locale || 'en-US');
 const val = v => v && v.n != null ? v.n : typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
+// A cyclone has one part for each country. Anything it does not say itself comes from its first part.
+const ALL = CYCLONES.map(c => { const parts = c.parts.map(id => EVENTS.find(e => e.id === id)); return {...parts[0], ...c, parts, states: Object.assign({}, ...parts.map(p => p.states))}; });
+const partOf = n => ev && ev.parts.find(p => p.states[n]);
+const nameOf = (p, k) => p.labels && p.labels[k] || LABEL[k];
+const num = (n, p = ev) => n.toLocaleString(p.locale || 'en-US');
+const having = k => ev.parts.filter(p => p.metrics.includes(k));
+const breaks = () => having(metric)[0].breaks[metric]; // one scale for both countries, so a colour always means the same
 
-// One record per state, whichever way data.js gives it.
+// What is known about one district, or null.
 function rec(name) {
-  const s = ev.states && ev.states[name];
-  if (s && !ev.rows) return s;
-  if (s) { // plain numbers: turn each into what the card shows
-    const r = {...s, sources: [], note: ev.showChecks && s.check && 'Check: ' + s.check};
-    for (const k of ev.rows) r[k] = s[k] == null ? null : {n: val(s[k]), text: (s[k].text || (typeof s[k] === 'number' ? num(s[k]) : s[k])) + (ev.unit[k] ? ' ' + ev.unit[k] : '')};
-    return r;
-  }
-  const row = ev.table && ev.table[name];
-  if (!row) return null;
-  const r = {sources: [ev.tableSource], note: ev.notes && ev.notes[name]};
-  ['deaths', 'animals', 'houses', 'crops'].forEach((k, i) => {
-    if (row[i] != null) r[k] = {n: row[i], text: fmt(row[i]) + (k === 'crops' ? ' ' + ev.unit.crops : '')};
-  });
+  const p = partOf(name); if (!p) return null;
+  const s = p.states[name], r = {...s};
+  for (const k of p.rows) r[k] = s[k] == null ? null : {n: val(s[k]), text: (s[k].text || (typeof s[k] === 'number' ? num(s[k], p) : s[k])) + (p.unit[k] ? ' ' + p.unit[k] : '')};
   return r;
 }
-// '' = nothing on file, 'un' = affected but no number, 'b1'..'b5' = shade.
+// '' = not in the data, 'na' = this country has no such measure, 'un' = no figure, 'b1'..'b5' = shade.
 function shade(name) {
   const r = rec(name);
   if (!r) return '';
-  if (metric === 'level') return r.level ? 'b' + LEVEL_BIN[r.level] : '';
+  if (!partOf(name).metrics.includes(metric)) return 'na';
   const v = r[metric];
-  if (!v) return 'un';
-  if (v.n == null) return 'un';
-  const b = ev.breaks[metric], i = b.filter(x => v.n >= x).length;
-  return i ? 'b' + (b.length > 3 ? i : i * 2) : '';
+  if (!v || v.n == null) return 'un';
+  const i = breaks().filter(x => v.n >= x).length;
+  return i ? 'b' + i : '';
 }
 function text(name, k) {
-  const r = rec(name);
-  if (!r) return ev.map ? 'No data' : 'Nothing found';
-  if (k === 'level') return LEVELS[r.level] || 'Not rated';
-  return r[k] ? (r[k].text || r[k]) : ev.nil && ev.nil[k] || (ev.map ? 'No data' : 'No figure found');
+  const r = rec(name), p = partOf(name);
+  return r && r[k] ? r[k].text : p && p.nil && p.nil[k] || 'No data';
 }
 
 const narrow = matchMedia('(max-width:1000px)');
@@ -152,28 +142,30 @@ L.geoJSON(WORLD, {pane: 'world', renderer: L.svg({pane: 'world', padding: 1}), i
 // Cyclone tracks. Dots are bulletin positions; the line only joins them.
 const when = (t, zone, o) => new Intl.DateTimeFormat('en-GB', {timeZone: zone, day: 'numeric', month: 'short', ...o}).format(new Date(t));
 const clock = {hour: '2-digit', minute: '2-digit', hour12: false};
+const TRACK = {};
 function track(id) {
-  const t = TRACKS[id], name = EVENTS.find(e => (e.track || e.id) === id).short, at = p => [p.lat, p.lng];
+  const all = TRACK[id] = L.layerGroup(), t = TRACKS[id], name = EVENTS.find(e => (e.track || e.id) === id).short, at = p => [p.lat, p.lng];
   const seen = t.points.filter(p => !p.forecast), rest = t.points.filter(p => p.forecast);
-  const line = (a, c) => L.polyline(a, {pane: 'track', interactive: false, className: c, attribution: t.source}).addTo(map);
+  const line = (a, c) => L.polyline(a, {pane: 'track', interactive: false, className: c, attribution: t.source}).addTo(all);
   line(seen.map(at), 'halo'); line(seen.map(at), 'way');
   if (rest.length) line([seen[seen.length - 1], ...rest].map(at), 'way fc');
   let day = '';
   for (const p of t.points) {
-    const d = when(p.time, 'UTC'), dot = L.circleMarker(at(p), {pane: 'track', radius: 6, className: 'dot' + (p.forecast ? ' fc' : '')}).addTo(map);
+    const d = when(p.time, 'UTC'), dot = L.circleMarker(at(p), {pane: 'track', radius: 6, className: 'dot' + (p.forecast ? ' fc' : '')}).addTo(all);
     dot.bindTooltip(`${esc(name)}, storm centre<small>${p.forecast ? 'Probably a forecast position, not an observed one' : when(p.time, 'UTC', clock) + ' UTC<br>' + when(p.time, 'Asia/Kolkata', clock) + ' India and Sri Lanka time'}</small>`
       + (p.stage ? `<small>${esc(p.stage)}</small>` : '') + `<small>Wind: ${esc(p.wind || 'not given')}</small>`);
-    if (d !== day && !p.forecast) L.marker(at(p), {interactive: false, keyboard: false, icon: L.divIcon({className: '', iconSize: [0, 0]})}).bindTooltip(d, {permanent: true, direction: p.day || 'right', offset: p.day ? [0, 7] : [9, 0], className: 'day'}).addTo(map);
+    if (d !== day && !p.forecast) L.marker(at(p), {interactive: false, keyboard: false, icon: L.divIcon({className: '', iconSize: [0, 0]})}).bindTooltip(d, {permanent: true, direction: p.day || 'right', offset: p.day ? [0, 7] : [9, 0], className: 'day'}).addTo(all);
     day = d;
   }
 }
 Object.keys(TRACKS).forEach(track);
+const tracks = id => { for (const k in TRACK) !id || k === id ? TRACK[k].addTo(map) : TRACK[k].remove(); };
 function build(kind) {
   const set = {paths: {}};
   const labels = L.layerGroup();
   const shapes = L.geoJSON(kind === 'districts' ? DISTRICTS : INDIA, {attribution: CREDIT[kind], style: {className: 'st'}, onEachFeature(f, l) {
     const n = f.properties.name; set.paths[n] = l;
-    l.bindTooltip(() => esc(n) + (!ev ? '' : !rec(n) ? '<small>No data</small>' : [...new Set([metric, ...(ev.hover || [])])].map(k => `<small>${esc(LABEL[k])}: ${esc(text(n, k))}</small>`).join('')), {sticky: true});
+    l.bindTooltip(() => esc(n) + (!ev ? '' : !rec(n) ? '<small>No data</small>' : [...new Set([metric, ...partOf(n).hover])].filter(k => partOf(n).rows.includes(k)).map(k => `<small>${esc(nameOf(partOf(n), k))}: ${esc(text(n, k))}</small>`).join('')), {sticky: true});
     l.on('click', e => { picked = n; show(n); shapes.closeTooltip(); l.openTooltip(e.latlng); });
     if (touch) l.off('mouseover', l._openTooltip); // on a phone the box opens on a tap only
     else l.on('mouseover', () => show(n)).on('mouseout', () => show(picked));
@@ -199,27 +191,27 @@ function levels() {
   if (window.STATES) [first, 5].forEach((from, i) => on('s' + i, z >= from, thin(STATES[i], 'states', 'lines')));
   if (window.INDIA_STATES) on('in', z >= first, thin(INDIA_STATES, 'states', 'lines'));
   for (const k in HOME) {
-    const data = k === 'india' ? window.INDIA : window.DISTRICTS, mine = ev && ev.map === k;
+    const data = k === 'india' ? window.INDIA : window.DISTRICTS, mine = ev && ev.parts.some(p => p.map === k);
     if (!data) continue;
     on(k + 'l', !mine && z >= first, thin(window[k.toUpperCase() + '_LINES'], 'states', 'lines'));
     on(k + 'd', !mine && z >= 5.8, thin(data, 'dists', 'dl'));
   }
 }
 const area = (p, e) => L.featureGroup(Object.keys(p).filter(n => e.states[n]).map(n => p[n])).getBounds();
-// Hide a district name when it would sit on top of another. Districts with data keep theirs first.
+// Only this cyclone's districts are named, and a name is hidden when it would sit on top of another.
 function tidy() {
   if (!ev || $('map').classList.contains('far')) return;
-  const all = [...document.querySelectorAll('.lab')], kept = [];
-  for (const l of all) { l.style.visibility = ''; l.classList.toggle('bare', !ev.states[l.textContent]); }
-  for (const [l, b] of all.map(l => [l, l.getBoundingClientRect()]).sort((a, b) => !!ev.states[b[0].textContent] - !!ev.states[a[0].textContent])) {
-    if (kept.some(k => b.left < k.right && b.right > k.left && b.top + 3 < k.bottom && b.bottom - 3 > k.top)) l.style.visibility = 'hidden'; else kept.push(b);
+  const kept = [];
+  for (const l of document.querySelectorAll('.lab')) {
+    const b = l.getBoundingClientRect(), no = !ev.states[l.textContent] || kept.some(k => b.left < k.right && b.right > k.left && b.top + 3 < k.bottom && b.bottom - 3 > k.top);
+    l.style.visibility = no ? 'hidden' : ''; if (!no) kept.push(b);
   }
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let turn = 0;
 // Where the map should be: the whole world, or the districts of one cyclone.
 const target = () => {
-  if (ev) return map._getBoundsCenterZoom(area(paths, ev), {padding: [14, 14]});
+  if (ev) return map._getBoundsCenterZoom(area(paths, ev), {paddingTopLeft: [14, 54], paddingBottomRight: [14, narrow.matches ? 58 : 34]});
   const zoom = map.options.minZoom;
   return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
 };
@@ -242,14 +234,13 @@ const sizer = new ResizeObserver(() => { const w = $('map').offsetWidth; map.inv
 let wide;
 let pin;
 
-// Ranked list for the chosen measure. Districts with no number go last.
+// Ranked list for the chosen measure, one country after the other. Districts with no number go last.
 function rank() {
-  const v = n => { const r = rec(n); return r && r[metric] && r[metric].n != null ? r[metric].n : -1; };
-  const list = metric === 'level' ? [] : names.filter(rec).sort((a, b) => v(b) - v(a) || a.localeCompare(b));
-  const top = Math.max(1, ...list.map(v));
-  $('rank').hidden = !list.length;
-  $('rank').innerHTML = `<b>Ranked by ${LABEL[metric].toLowerCase()}</b>` + list.map(n =>
-    `<button type="button" data-n="${esc(n)}">${esc(n)}<span>${v(n) < 0 ? 'No data' : num(v(n))}</span>${v(n) > 0 ? `<u style="width:${Math.max(1, v(n) / top * 100)}%;background:var(--c${(shade(n) || 'b1').slice(1)})"></u>` : ''}</button>`).join('');
+  const v = n => { const r = rec(n); return r[metric] && r[metric].n != null ? r[metric].n : -1; }, parts = having(metric);
+  const top = Math.max(1, ...names.map(v));
+  $('rank').innerHTML = `<b>Ranked by ${(ev.labels && ev.labels[metric] || nameOf(parts[0], metric)).toLowerCase()}</b>` + parts.map(p => (ev.parts.length > 1 ? `<h3>${esc(p.country)}</h3>` : '')
+    + names.filter(n => p.states[n]).sort((a, b) => v(b) - v(a) || a.localeCompare(b)).map(n =>
+    `<button type="button" data-n="${esc(n)}">${esc(n)}<span>${v(n) < 0 ? esc(text(n, metric)) : num(v(n), p)}</span>${v(n) > 0 ? `<u style="width:${Math.max(1, v(n) / top * 100)}%;background:var(--c${(shade(n) || 'b1').slice(1)})"></u>` : ''}</button>`).join('')).join('');
 }
 $('rank').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -257,7 +248,7 @@ $('rank').onclick = e => {
   if (narrow.matches) $('map').scrollIntoView({block: 'start'});
 };
 // On a phone the list goes under the information box, so the map stays near the top.
-const place = () => narrow.matches ? document.querySelector('main').append($('layers'), $('rank'), $('cards'), $('levels')) || document.querySelector('.hold').after($('key')) : $('side').append($('cards'), $('key'), $('layers'), $('levels'), $('rank'));
+const place = () => narrow.matches ? document.querySelector('main').append($('layers'), $('rank'), $('cards'), $('levels')) || document.querySelector('.hold').after($('key'), $('sum')) : $('side').querySelector('.top').after($('sum')) || $('side').append($('cards'), $('key'), $('layers'), $('levels'), $('rank'));
 narrow.addEventListener('change', place); place();
 
 // Small source link under each figure. When one source covers the whole district it is listed once at the end.
@@ -270,34 +261,32 @@ function show(n) {
   if (layer && map.hasLayer(layer.all)) { for (const k in paths) paths[k].getElement().classList.toggle('on', k === n); paths[n].bringToFront(); }
   $('pick').value = n;
   for (const b of $('rank').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.n === n);
-  const r = rec(n);
-  let h = `<h2>${esc(n)}</h2>`;
+  const r = rec(n), p = partOf(n);
+  let h = (p && ev.parts.length > 1 ? `<span class="tag">${esc(p.country)}</span>` : '') + `<h2>${esc(n)}</h2>`;
   if (!r) { $('card').innerHTML = h + `<p>${esc(ev.empty)}</p>`; return; }
   if (r.place) h += `<p class="src">${esc(r.place)}</p>`;
-  if (ev.showChecks && ev.rowChecks) for (const k in ev.rowChecks) if (metric === k) h += `<p class="note">${esc(ev.rowChecks[k])}</p>`;
   if (r.what) h += `<p>${esc(r.what)}</p>${link(r, 'what').replace('class="via"', 'class="src"')}`;
   if (r.note) h += `<p class="note">${esc(r.note)}</p>`;
-  h += '<dl>' + [...(ev.rows || ev.metrics), 'other', 'money'].filter(k => r[k] || (ev.rows || ev.metrics).includes(k))
-    .map(k => `<div><dt>${LABEL[k]}</dt><dd${r[k] ? '' : ' class="no"'}>${esc(text(n, k))}${r.notes && r.notes[k] ? `<p>${esc(r.notes[k])}</p>` : ''}${link(r, k)}</dd></div>`).join('') + '</dl>';
+  h += '<dl>' + p.rows.map(k => `<div><dt>${nameOf(p, k)}</dt><dd${r[k] ? '' : ' class="no"'}>${esc(text(n, k))}${r.notes && r.notes[k] ? `<p>${esc(r.notes[k])}</p>` : ''}${link(r, k)}</dd></div>`).join('') + '</dl>';
   if (r.source && main(r)) h += `<div class="src">Source for the other figures: ${a(main(r))}</div>`;
   $('card').innerHTML = h;
 }
 function paint() {
   if (map.hasLayer(layer.all)) for (const n in paths) {
     const c = paths[n].getElement().classList;
-    c.remove('b1', 'b2', 'b3', 'b4', 'b5', 'un');
+    c.remove('b1', 'b2', 'b3', 'b4', 'b5', 'un', 'na');
     const s = shade(n); if (s) c.add(s);
   }
-  const rows = metric === 'level' ? [1, 2, 3].map(i => [`var(--c${LEVEL_BIN[i]})`, LEVELS[i]])
-    : ev.breaks[metric].map((b, i, a) => [`var(--c${a.length > 3 ? i + 1 : (i + 1) * 2})`,
-      ev.map ? (i + 1 < a.length ? (a[i + 1] - 1 > b ? `${num(b)} to ${num(a[i + 1] - 1)}` : num(b)) : `${num(b)} or more`)
-        : i + 1 < a.length ? `${i || b >= 1 ? fmt(b) : 'Above 0'} to under ${fmt(a[i + 1])}` : `${fmt(b)} or more`]);
-  const unit = ev.unit[metric] ? ` (${ev.unit[metric]})` : '';
-  $('key').innerHTML = (ev.legendTitle ? `<b>${ev.legendTitle}</b><small>${metric === 'people' ? 'Total People Affected' : LABEL[metric] + unit}</small>` : `<b>${LABEL[metric]}${unit}</b>`) + '<div class="keys">'
-    + rows.map((r, i) => `<span><i style="background:${r[0]}"></i>${ev.classes ? `${ev.classes[i]}<em>${r[1]}</em>` : r[1]}</span>`).join('')
-    + (metric === 'level' ? '' : `<span class="un"><i></i>${ev.map ? ev.nil && ev.nil[metric] || 'No data' : 'Affected or unclear, no figure'}</span>`) + (ev.map === 'districts' ? '' : '<span><i style="background:var(--lbg)"></i>0 reported, or not in this data</span>') + '</div>';
+  const parts = having(metric), lead = parts[0], both = ev.parts.length > 1, others = ev.parts.filter(p => !parts.includes(p));
+  const name = ev.labels && ev.labels[metric] || nameOf(lead, metric), unit = lead.unit[metric] ? ` (${lead.unit[metric]})` : '';
+  const none = [...new Set(parts.map(p => p.nil && p.nil[metric] || 'No data'))].join(', or ').replace('or No', 'or no');
+  const rows = breaks().map((b, i, a) => i + 1 < a.length ? (a[i + 1] - 1 > b ? `${num(b)} to ${num(a[i + 1] - 1)}` : num(b)) : `${num(b)} or more`);
+  $('key').innerHTML = `<b>${lead.legendTitle}</b><small>${name}${unit}${both ? ', ' + parts.map(p => p.country).join(' and ') + (others.length ? ' only' : '') : ''}. ${ev.hints && ev.hints[metric] || ''}</small><div class="keys">`
+    + rows.map((t, i) => `<span><i style="background:var(--c${i + 1})"></i>${lead.classes[i]}<em>${t}</em></span>`).join('')
+    + `<span class="un"><i></i>${none}</span>` + others.map(p => `<span><i class="na"></i>${esc(p.country)}: not available for this measure</span>`).join('')
+    + `<span><i style="background:var(--lbg)"></i>${both ? 'Not in this data' : '0 reported, or not in this data'}</span></div>`;
   rank();
-  for (const b of $('metrics').children) b.setAttribute('aria-pressed', b.dataset.k === metric);
+  for (const b of $('metrics').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === metric);
 }
 const total = (e, k) => {
   const v = Object.values(e.states).map(s => s[k]).filter(x => x != null);
@@ -308,27 +297,36 @@ const FILES = {districts: 'districts-lk.js', india: 'districts-in.js', states: '
 const get = k => got[k] || (got[k] = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = FILES[k]; s.onload = ok; s.onerror = () => { delete got[k]; no(); }; document.body.append(s);
 }));
+const LAYER = {};
+function layerOf(e) { // the districts of every country this cyclone reached
+  const sets = e.parts.map(p => SETS[p.map] || (SETS[p.map] = build(p.map)));
+  return LAYER[e.id] || (LAYER[e.id] = {all: L.layerGroup(sets.map(s => s.all)), paths: Object.assign({}, ...sets.map(s => s.paths))});
+}
+const press = id => { for (const b of $('storm').children) b.setAttribute('aria-pressed', b.dataset.k === id); };
 async function open(e) {
   const mine = ++turn;
-  if (!got[e.map]) $('intro').textContent = 'Opening ' + e.short + '…';
-  try { await Promise.all([get(e.map), get('states')]); } catch { $('intro').textContent = 'The district map did not load. Check your connection and try again.'; return; }
+  press(e.id);
+  if (!e.parts.every(p => got[p.map])) $('intro').textContent = 'Opening ' + e.short + '…';
+  try { await Promise.all([...e.parts.map(p => get(p.map)), get('states')]); } catch { press(ev && ev.id); $('intro').textContent = 'The district map did not load. Check your connection and try again.'; return; }
   if (mine !== turn) return;
-  const old = layer, set = SETS[e.map] || (SETS[e.map] = build(e.map));
-  enter(e, set);
-  if (old && old !== set) old.all.remove();
+  const old = layer;
+  $('map').classList.toggle('flying', !still.matches);
+  if (old) old.all.remove();
+  enter(e, layerOf(e));
   $('title').focus({preventScroll: true});
   if (narrow.matches) scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'});
   await fly(); if (mine !== turn) return;
-  for (const n in land) land[n].getElement().classList.toggle('quiet', n === e.country);
-  set.all.addTo(map); map.fire('zoomend'); paint(); show(picked);
-  for (const k in spots) k === e.id ? spots[k].remove() : spots[k].addTo(map);
+  for (const n in land) land[n].getElement().classList.toggle('quiet', e.parts.some(p => p.country === n));
+  for (const k in spots) spots[k].remove();
+  tracks(e.parts[0].track || e.id);
+  layer.all.addTo(map); map.fire('zoomend'); paint(); show(picked);
   if (e.marker) pin = L.marker([e.marker.lat, e.marker.lng], {icon: L.divIcon({className: 'pin', iconAnchor: [7, 7]}), interactive: false, keyboard: false})
     .bindTooltip(esc(e.marker.label), {permanent: true, direction: 'right', offset: [8, 0]}).addTo(map);
   $('map').classList.remove('flying');
 }
 async function home(first) {
   const mine = ++turn, old = layer;
-  ev = null; layer = null; if (pin) pin.remove(); pin = null;
+  ev = null; layer = null; if (pin) pin.remove(); pin = null; press('');
   document.body.classList.add('world');
   $('title').textContent = 'Interactive Cyclone Impact Map';
   $('path').textContent = ''; $('intro').textContent = 'Two cyclones in 2025, in Sri Lanka and India. Choose one to see what happened in each district.';
@@ -340,16 +338,17 @@ async function home(first) {
   document.documentElement.classList.remove('red');
   for (const n in land) land[n].getElement().classList.remove('quiet');
   for (const k in spots) spots[k].addTo(map);
-  map.fire('zoomend'); $('map').classList.remove('flying');
+  tracks(); map.fire('zoomend'); $('map').classList.remove('flying');
 }
-// The other cyclone stays on the map, so people can pan across and open it.
-const spots = {};
-for (const e of EVENTS) {
-  spots[e.id] = L.marker(e.at, {title: e.short + ', ' + e.country, alt: e.short + ', ' + e.country, zIndexOffset: 1000, icon: L.divIcon({className: 'spot', iconSize: [0, 0], html: `<i></i><b class="${e.side}">${esc(e.short)}<small>${esc(e.country)}</small></b>`})}).on('click', () => open(e));
+// The world view shows both cyclones. Opening one hides everything that belongs to the other.
+const spots = {}, where = e => e.parts.map(p => p.country).join(' and ');
+for (const e of ALL) {
+  spots[e.id] = L.marker(e.at, {title: e.short + ', ' + where(e), alt: e.short + ', ' + where(e), zIndexOffset: 1000, icon: L.divIcon({className: 'spot', iconSize: [0, 0], html: `<i></i><b class="${e.side}">${esc(e.short)}<small>${esc(where(e))}</small></b>`})}).on('click', () => open(e));
 }
-$('cards').innerHTML = EVENTS.map(e => `<button type="button" data-k="${e.id}"><h2>${esc(e.short)}</h2><small>${esc(e.country)}, ${esc(e.dates)}</small><span>${e.card.map(k => `<small><b style="color:var(--ink)">${total(e, k)}</b>${e.labels && e.labels[k] || LABEL[k]}</small>`).join('')}</span><em>See the ${Object.keys(e.states).length} districts</em></button>`).join('');
-$('cards').onclick = e => { const b = e.target.closest('button'); if (b) open(EVENTS.find(x => x.id === b.dataset.k)); };
-$('back').onclick = () => { home(); if (narrow.matches) scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'}); $('title').focus({preventScroll: true}); };
+$('cards').innerHTML = ALL.map(e => `<button type="button" data-k="${e.id}"><h2>${esc(e.short)}</h2><small>${esc(e.dates)}</small>${e.parts.map(p => `<h3>${esc(p.country)}</h3><span>${p.card.map(k => `<small><b style="color:var(--ink)">${total(p, k)}</b>${nameOf(p, k)}${p.unit[k] ? ` (${p.unit[k]})` : ''}</small>`).join('')}</span>`).join('')}<em>See the ${Object.keys(e.states).length} districts</em></button>`).join('');
+$('storm').innerHTML = [...ALL].reverse().map(e => `<button type="button" data-k="${e.id}" aria-pressed="false">${esc(e.button)}</button>`).join('');
+$('cards').onclick = $('storm').onclick = e => { const b = e.target.closest('button'); if (b && !(ev && ev.id === b.dataset.k)) open(ALL.find(x => x.id === b.dataset.k)); };
+$('back').onclick = $('toworld').onclick = () => { home(); if (narrow.matches) scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'}); $('title').focus({preventScroll: true}); };
 $('layers').innerHTML = '<b>Layers</b>' + [['impact', 'District impact colours'], ['track', 'Cyclone track'], ['lines', 'State boundaries'], ['names', 'District names']].map(([k, n]) => `<label><input type="checkbox" checked data-k="${k}">${n}</label>`).join('');
 $('layers').onchange = ({target: {dataset: {k}, checked}}) => {
   if (k === 'impact' || k === 'names') $('map').classList.toggle('no' + k, !checked);
@@ -357,25 +356,28 @@ $('layers').onchange = ({target: {dataset: {k}, checked}}) => {
   if (k === 'track') $('map').classList.toggle('notrack', !checked);
 };
 function enter(e, set) {
-  ev = e; layer = set; paths = set.paths; document.body.classList.remove('world'); document.documentElement.classList.toggle('red', e.theme === 'red'); Object.assign(LABEL, BASE, e.labels); metric = e.metrics[0]; picked = e.start;
+  const both = e.parts.length > 1, head = p => both ? `<h3>${esc(p.country)}</h3>` : '';
+  ev = e; layer = set; paths = set.paths; document.body.classList.remove('world'); document.documentElement.classList.toggle('red', e.theme === 'red'); metric = e.metrics[0]; picked = e.start;
   if (pin) pin.remove(); pin = null;
-  names = Object.keys(paths).filter(rec).sort();
-  $('pick').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+  names = Object.keys(e.states).filter(n => paths[n]).sort();
+  const inside = p => names.filter(n => p.states[n]), list = p => inside(p).map(n => `<option>${esc(n)}</option>`).join('');
+  $('pick').innerHTML = e.parts.map(p => both ? `<optgroup label="${esc(p.country)}">${list(p)}</optgroup>` : list(p)).join('');
   $('ask').textContent = 'Hover over or tap a district, or choose one';
   map.invalidateSize({pan: false}); wide = $('map').offsetWidth; cover();
   $('layers').querySelector('[data-k=lines]').nextSibling.textContent = e.lineName;
-  $('title').textContent = e.title; $('intro').textContent = e.intro; $('path').innerHTML = esc(e.path) + ' ' + `<a href="${esc(SOURCES[e.pathSource][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[e.pathSource][0])}">Source</a>`; $('warn').textContent = e.warning;
-  $('sum').innerHTML = (e.totals || []).map(k => `<div><b>${total(e, k)}</b><span>${LABEL[k]}${e.unit[k] ? ` (${e.unit[k]})` : ''}</span></div>`).concat((e.facts || []).map(([n, t, x]) => `<div><b>${n}</b><span>${t}</span><a href="${esc(SOURCES[x][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[x][0])}">Source</a></div>`)).join('');
-  for (const b of $('events').children) b.setAttribute('aria-pressed', b.dataset.k === e.id);
-  $('metrics').innerHTML = e.metrics.map(k => `<button type="button" data-k="${k}">${LABEL[k]}</button>`).join('');
-  $('table').innerHTML = `<tr><th>${e.map ? 'District' : 'State'}</th>` + (e.rows || e.metrics).map(k => `<th>${LABEL[k]}</th>`).join('') + '</tr>'
-    + names.filter(rec).map(n => `<tr><th>${esc(n)}</th>${(e.rows || e.metrics).map(k => `<td>${esc(text(n, k))}</td>`).join('')}</tr>`).join('');
+  $('title').textContent = e.title; $('intro').textContent = e.intro; $('path').innerHTML = esc(e.path) + ' ' + `<a href="${esc(SOURCES[e.pathSource][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[e.pathSource][0])}">Source</a>`;
+  $('warn').innerHTML = e.parts.map(p => head(p) + `<p class="warn">${esc(p.warning)}</p>`).join('');
+  $('sum').innerHTML = e.parts.map(p => (both ? `<h3>${esc(p.country)}<small>${inside(p).length} districts</small></h3>` : '') + p.totals.map(k => `<div><b>${total(p, k)}</b><span>${nameOf(p, k)}${p.unit[k] ? ` (${p.unit[k]})` : ''}</span></div>`)
+    .concat((p.facts || []).map(([n, t, x]) => `<div><b>${n}</b><span>${t}</span><a href="${esc(SOURCES[x][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[x][0])}">Source</a></div>`)).join('')).join('');
+  // Measures both countries have come first, then the ones only one country has.
+  const groups = {};
+  for (const k of e.metrics) { const h = having(k); (groups[h.length === e.parts.length ? 'Both countries' : h[0].country + ' only'] ||= []).push(k); }
+  $('metrics').innerHTML = Object.entries(groups).map(([g, ks]) => (both ? `<h3>${esc(g)}</h3>` : '') + ks.map(k => `<button type="button" data-k="${k}">${e.labels && e.labels[k] || nameOf(having(k)[0], k)}</button>`).join('')).join('');
+  $('tables').innerHTML = e.parts.map(p => head(p) + '<div class="scroll"><table><tr><th>District</th>' + p.rows.map(k => `<th>${nameOf(p, k)}</th>`).join('') + '</tr>'
+    + inside(p).map(n => `<tr><th>${esc(n)}</th>${p.rows.map(k => `<td>${esc(text(n, k))}</td>`).join('')}</tr>`).join('') + '</table></div>').join('');
   paint(); show(picked);
 }
 $('pick').onchange = e => { picked = e.target.value; show(picked); };
-$('events').innerHTML = '<button type="button" data-k="">World map</button>' + EVENTS.map(e => `<button type="button" data-k="${e.id}">${esc(e.name)}</button>`).join('');
-$('events').hidden = EVENTS.length < 2;
-$('events').onclick = e => { const b = e.target.closest('button'); if (b) b.dataset.k ? open(EVENTS.find(x => x.id === b.dataset.k)) : home(); };
 $('metrics').onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; paint(); show(picked); } };
 home(true); sizer.observe($('map'));
 setTimeout(() => Object.keys(FILES).forEach(k => get(k).then(levels, () => {})), 600);
