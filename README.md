@@ -9,7 +9,7 @@ Choose a cyclone on the world map, then hover over a district, or tap it on a ph
 ## How it was made
 I compiled the first data from news reports and disaster authority notices, and made the first maps in Felt. This version uses [Leaflet](https://leafletjs.com), a free mapping library.
 
-It was built with help from Claude, an AI assistant. Claude also checked the figures against published reports on 1 January 2027, corrected them, and removed those with no source it could find.
+It was built with help from Claude, an AI assistant.
 
 ## Where the figures come from
 - **Sri Lanka:** mostly the [Disaster Management Centre report of 11 December 2025](https://www.dmc.gov.lk/images/dmcreports/Situation_Report_at_0600hrs_on_2025__1765414348.pdf). People and families affected in Gampaha come from its [5 December report](https://www.dmc.gov.lk/images/dmcreports/Situation_Report_at_1800hrs_on_2025__1764939507.pdf), because the later report had dropped to 888 people.
