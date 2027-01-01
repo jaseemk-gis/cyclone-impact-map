@@ -7,7 +7,13 @@ A web map of the impact of two cyclones in 2025, district by district: Cyclone D
 ## About the project
 I researched and compiled the original district data, and developed interactive Felt-based impact and response maps for cyclone events across India and Sri Lanka, including Cyclone Montha, integrating spatial and text-based data to show damage and response.
 
-Idea and design decisions: Jaseem K. The UI and code were created with the help of AI. AI also helped check the figures against published sources.
+## How I built the data
+1. **Collected:** I compiled the original district-wise figures for each cyclone, such as deaths, people affected, damaged homes and crops.
+2. **Filtered:** in India, only districts with a published impact figure are shown. Where a figure was not published, the map says "No data" or lists it as not published.
+3. **Checked:** the figures shown were compared with official reports and news reports, and each one links to its source.
+4. **Mapped:** the figures were joined to district boundaries, and the storm paths, landfall points and main landslides were added.
+
+Design by me. The UI and code were created with the help of AI.
 
 ## Features
 - Choose Montha or Ditwah on the world map, or with the switch on the map, to zoom in smoothly to its districts
@@ -19,6 +25,7 @@ Idea and design decisions: Jaseem K. The UI and code were created with the help 
 - See where each cyclone made landfall, and nine of the main landslides in Sri Lanka, each with its source
 - See country borders on the world map, state borders as you zoom in, and districts closer still (in Sri Lanka, Andhra Pradesh, Odisha, Tamil Nadu and Telangana)
 - Switch the cyclone path, landfall and landslides, boundaries and district names on and off
+- Add `?embed=1` to the address to show only the map inside another page, such as my portfolio. `&cyclone=montha` opens Montha first
 - Open the source links beside the figures, or see every figure in one table
 
 ## Tools
@@ -30,7 +37,7 @@ Leaflet, JavaScript, HTML and CSS. The original maps were made in Felt.
 - **Montha in India:** news reports, mostly quoting district officials, and India Meteorological Department rainfall, each linked on the map
 - **Ditwah in India:** India Meteorological Department rainfall and news reports, mostly quoting Tamil Nadu's disaster management minister, each linked on the map
 - **Path of Ditwah:** 21 positions from India Meteorological Department bulletins and its journal, Mausam
-- **Path of Montha:** 12 positions from the author's track file
+- **Path of Montha:** 12 positions from my own track file
 
 ## About the data
 - Sri Lankan figures are as of 11 December 2025. People and families affected in Gampaha are as of 5 December (the 11 December report lists 888 people).

@@ -63,11 +63,16 @@ path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{white-space:nowrap}table{background:var(--bg)}th:first-child,td:first-child{padding-left:12px}tr:first-child th{background:var(--head);color:#fff}tr:nth-child(odd){background:var(--tile)}
 summary{color:var(--act);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{gap:6px}#sum>div{padding:7px 10px}#sum b{font-size:18px}#sum span{font-size:13px}#back{bottom:64px}body:not(.world) .leaflet-right .leaflet-control-zoom{margin-bottom:66px}#part1,#how{display:none}.part{border:0;margin:0;padding:14px 0 0}.leaflet-bottom.leaflet-right{right:auto;left:0}.leaflet-bottom.leaflet-right .leaflet-control{float:left;margin-left:10px}.leaflet-bottom.leaflet-right .leaflet-control-attribution{margin-left:0}main>#sum,main>#key,main>#marks,main>#rank,main>#layers,main>#cards,main>#levels{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.top{margin:-16px -16px 0;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px;align-items:center}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
+/* Map only, for showing inside another page: add ?embed=1 to the address. */
+#mini{display:none}.embed,.embed body{height:100%;overflow:hidden}.embed :is(#side,aside,section,#back,main>:not(.hold)){display:none!important}.embed main,.embed body.world main{display:block;height:100%;min-height:0}.embed .hold{display:flex;flex-direction:column;height:100%}.embed #map{flex:1;height:auto;min-height:0}
+.embed .leaflet-control-container .leaflet-bottom.leaflet-right{left:auto;right:0}.embed body .leaflet-right .leaflet-control-zoom.leaflet-control-zoom.leaflet-control-zoom{margin:60px 10px 0 0}.embed .leaflet-control-attribution.leaflet-control{display:none;max-width:min(300px,80vw);padding:8px 10px;border-radius:8px;margin:0 10px 8px 0}.embed .credits .leaflet-control-attribution.leaflet-control{display:block}
+.embed body #mini{order:1;display:flex;align-items:center;gap:6px 14px;min-height:52px;background:var(--bg);padding:6px 10px;font-size:13px;line-height:1.25}#mini b{flex:0 1 auto}#mini div{display:flex;gap:2px;margin-left:auto}#mini div span{width:38px;color:var(--soft)}#mini i{display:block;height:10px;border:1px solid var(--edge)}#mini .un{width:auto;margin-left:8px;white-space:nowrap}#mini button{min-height:40px;min-width:40px;padding:0;border-radius:50%;flex:none}
+@media(max-width:430px){.embed body #mini{font-size:12px;gap:6px 8px}#mini div span{width:29px}#mini .un{margin-left:5px}}
 </style></head><body>
 <main><div id="side"><div class="top"><h1 id="title" tabindex="-1">Interactive Cyclone Impact Map</h1><p id="intro"></p><p id="path"></p></div><div id="sum"></div>
 <div class="part" id="part1"><button type="button" id="toworld">World map</button></div>
 <div class="bar part"><b id="how">Show on map</b><div class="set" id="metrics" role="group" aria-label="Colour the map by"></div></div><div id="cards"></div><div class="key" id="key"></div><div id="marks"></div><div id="layers" role="group" aria-label="Map layers"></div><div id="levels"><b>Lines on the map</b><span><i></i>Country border</span><span><i class="s"></i>State or province, when you zoom in</span><span><i class="d"></i>District, when you zoom in closer (Sri Lanka, Andhra Pradesh, Odisha, Tamil Nadu, Telangana)</span><span><i class="p"></i>Path of the storm's centre</span></div><div id="rank"></div></div>
-<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><div id="storm" role="group" aria-label="Cyclone"></div><div id="base" role="group" aria-label="Background"><button type="button" data-k="satellite">Satellite</button><button type="button" data-k="terrain">Terrain</button></div><button type="button" id="back">World map</button></div>
+<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><div id="storm" role="group" aria-label="Cyclone"></div><div id="base" role="group" aria-label="Background"><button type="button" data-k="satellite">Satellite</button><button type="button" data-k="terrain">Terrain</button></div><button type="button" id="back">World map</button><div id="mini"></div></div>
 <aside><label for="pick" id="ask"></label><select id="pick"></select><div id="card" aria-live="polite"></div></aside></main>
 <section><h2>About the data</h2><div id="warn"></div><details><summary>Show every figure as a table</summary><div id="tables"></div></details></section>
 <script src="vendor/leaflet.js"></script><script src="world.js"></script><script src="tracks.js"></script><script src="data.js"></script>
@@ -125,10 +130,12 @@ function tip(n) {
 }
 const name1 = k => ev.labels && ev.labels[k] || nameOf(having(k)[0], k);
 
+const ask = new URLSearchParams(location.search), embed = ask.get('embed') === '1';
+document.documentElement.classList.toggle('embed', embed);
 const narrow = matchMedia('(max-width:1000px)');
 const touch = matchMedia('(hover: none)').matches;
 const map = L.map('map', {zoomSnap: .1, maxZoom: 9, maxBoundsViscosity: 1, attributionControl: true, zoomControl: false, renderer: L.svg({padding: .6})});
-L.control.zoom({position: 'bottomright'}).addTo(map);
+L.control.zoom({position: embed ? 'topright' : 'bottomright'}).addTo(map);
 map.setView([12, 80], 2);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 const CREDIT = {
@@ -225,6 +232,11 @@ const area = (p, e) => L.featureGroup(Object.keys(p).filter(n => e.states[n]).ma
 function tidy() {
   if (!ev || $('map').classList.contains('far')) return;
   const kept = [...document.querySelectorAll('.sign, .mark')].filter(l => getComputedStyle(l).display !== 'none').map(l => l.getBoundingClientRect());
+  // In the small map-only view the dates give way to the landfall label, and the names give way to the dates.
+  if (embed) for (const l of document.querySelectorAll('.day')) {
+    const b = l.getBoundingClientRect(), no = kept.some(k => b.left < k.right && b.right > k.left && b.top + 2 < k.bottom && b.bottom - 2 > k.top);
+    l.style.visibility = no ? 'hidden' : ''; if (!no && b.width) kept.push(b);
+  }
   for (const l of document.querySelectorAll('.lab')) {
     const b = l.getBoundingClientRect(), no = !ev.states[l.textContent] || kept.some(k => b.left < k.right && b.right > k.left && b.top + 3 < k.bottom && b.bottom - 3 > k.top);
     l.style.visibility = no ? 'hidden' : ''; if (!no) kept.push(b);
@@ -234,7 +246,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 let turn = 0;
 // Where the map should be: the whole world, or the districts of one cyclone.
 const target = () => {
-  if (ev) return map._getBoundsCenterZoom(area(paths, ev), {paddingTopLeft: [14, 54], paddingBottomRight: [14, narrow.matches ? 58 : 34]});
+  if (ev) return map._getBoundsCenterZoom(area(paths, ev), embed ? {paddingTopLeft: [14, 58], paddingBottomRight: [124, 14]} : {paddingTopLeft: [14, 54], paddingBottomRight: [14, narrow.matches ? 58 : 34]});
   const zoom = map.options.minZoom;
   return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
 };
@@ -312,6 +324,7 @@ function paint() {
     + rows.map((t, i) => `<span><i style="background:var(--c${i + 1})"></i>${lead.classes[i]}<em>${t}</em></span>`).join('')
     + `<span class="un"><i></i>No number for this measure. Tap the district for its other figures</span>`
     + `<span><i style="background:var(--lbg)"></i>${both ? 'Not in this data' : '0 reported, or not in this data'}</span></div>`;
+  $('mini').innerHTML = `<b>${esc(name)}${unit}</b><div>` + breaks().map((b, i, a) => `<span><i style="background:var(--c${i + 1})"></i>${b < 1000 ? b : b / 1000 + 'k'}${i === a.length - 1 ? '+' : ''}</span>`).join('') + '<span class="un"><i></i>No data</span></div><button type="button" aria-label="Map credits">i</button>';
   if (sign) sign.remove(); sign = null;
   if (w && map.hasLayer(layer.all)) sign = L.marker(w.at, {interactive: false, keyboard: false, icon: L.divIcon({className: '', iconSize: [0, 0]})})
     .bindTooltip(`All of ${esc(w.name)}<b>${num(w.figures[metric], ev.parts.find(p => p.whole === w))}</b>${esc(name)}`, {permanent: true, direction: 'center', className: 'sign'}).addTo(map);
@@ -433,6 +446,8 @@ function enter(e, set) {
 $('pick').onchange = e => { picked = e.target.value; show(picked); };
 $('metrics').onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; paint(); show(picked); } };
 home(true); sizer.observe($('map'));
+$('mini').onclick = e => { if (e.target.closest('button')) $('map').classList.toggle('credits'); };
+if (embed) open(ALL.find(e => e.id === ask.get('cyclone')) || ALL.find(e => e.id === 'ditwah'));
 setTimeout(() => Object.keys(FILES).forEach(k => get(k).then(levels, () => {})), 600);
 }
 </script></body></html>
