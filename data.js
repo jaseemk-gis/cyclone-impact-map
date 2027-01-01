@@ -55,7 +55,34 @@ const SOURCES = {
   dhc: ["Deccan Herald, Chennai rainfall, 2 Dec 2025", "https://www.deccanherald.com/amp/story/india%2Ftamil-nadu%2Fcyclone-ditwah-deep-depression-continues-to-drench-chennai-154-cm-rainfall-in-24-hours-3816747"],
   tric: ["The Tribune, rain in Chennai", "https://www.tribuneindia.com/news/india/cyclone-ditwah-heavy-rain-inundates-roads-highways-in-chennai-neighbourhood/amp"],
   air: ["All India Radio News, Puducherry and Karaikal", "https://www.newsonair.gov.in/cyclone-ditwah-brings-heavy-rain-rough-seas-to-puducherry-karaikal/"],
-  nel: ["Deccan Chronicle, Nellore and Tirupati rain", "https://www.deccanchronicle.com/southern-states/andhra-pradesh/relentless-rains-in-nellore-tirupati-districts-turn-national-highway-into-river-1921463"]
+  nel: ["Deccan Chronicle, Nellore and Tirupati rain", "https://www.deccanchronicle.com/southern-states/andhra-pradesh/relentless-rains-in-nellore-tirupati-districts-turn-national-highway-into-river-1921463"],
+  fed: ["The Federal, relief camps in Tamil Nadu", "https://thefederal.com/category/news/cyclone-ditwah-devastates-sri-lanka-triggers-emergency-as-rains-batter-tamil-nadu-218412/buzz-page-number-2"],
+  dina: ["Dinasuvadu (Tamil), minister's report, 2 Dec 2025", "https://www.dinasuvadu.com/news/tamilnadu/4-deaths-due-to-cyclone-titva-minister-k-k-s-s-r-ramachandran-informs-975567"],
+  pamban: ["Tamil Janam (Tamil), homes in Pamban, 28 Nov 2025", "https://tamiljanam.com/91438867/"],
+  hansn: ["The Hans India, Nellore rehabilitation centres", "https://www.thehansindia.com/andhra-pradesh/nellore-witnessing-widespread-rains-1018289"],
+  etvap: ["ETV Bharat, Andhra Pradesh, 29 Oct 2025", "https://www.etvbharat.com/en/state/swollen-rivers-blocked-roads-cyclone-montha-hits-andhra-pradesh-cm-naidu-reviews-situation-enn25102903959"],
+  ndrum: ["NewsDrum, damage in Odisha", "https://www.newsdrum.in/national/cyclone-montha-heavy-rain-causes-landslides-in-odisha-normal-life-affected-10601790"],
+  camp54: ["Dinamaalai (Tamil), minister's report, 3 Dec 2025", "https://www.dinamaalai.com/news/211-lakh-acres-of-crops-have-been-submerged-says-minister/cid17895625.htm"],
+  thanj: ["Lokal (Tamil), Thanjavur paddy, 30 Nov 2025", "https://tamil.getlokalapp.com/tamilnadu-news/thanjavur/papanasam/11250-acres-of-paddy-crops-in-thanjavur-submerged-in-rain-15843951"],
+  thanj2: ["DT Next, Nagapattinam and Thanjavur", "https://www.dtnext.in/news/tamilnadu/nagai-thanjai-bear-brunt-of-cyclone-ditwah-three-killed-855052"],
+  chid: ["Tamil Janam (Tamil), paddy near Chidambaram, 2 Dec 2025", "https://tamiljanam.com/91439724/"],
+  kara: ["Thanthi TV (Tamil), Karaikal paddy, 30 Nov 2025", "https://www.thanthitv.com/news/india/cyclone-ditwah-karaikal-farmers-we-took-loans-and-planted-crops-our-livelihood-is-gone-375761"],
+  nel2: ["Big TV (Telugu), Nellore, 5 Dec 2025", "https://www.bigtvlive.com/andhra-pradesh/ditva-cyclone-effect-heavy-rains-in-nellore-crop-damage-thousands-of-acres.html"],
+  tel27: ["Mana Telangana (Telugu), crop loss in 27 districts, 12 Nov 2025", "https://www.manatelangana.news/telangana-breaking-news/cyclone-montha-crop-damage-1539183"],
+  yad: ["V6 Velugu (Telugu), Nalgonda, Suryapet and Yadadri", "https://www.v6velugu.com/cyclone-montha-caused-severe-damage-to-food-producers-in-nalgonda-and-suryapet-districts"],
+  gun2: ["ETV Bharat (Telugu), Guntur and Palnadu crops, 31 Oct 2025", "https://www.etvbharat.com/te/state/minister-nadendla-manohar-visits-cyclone-montha-effect-to-crop-loss-in-joint-guntur-district-andhra-pradesh-news-aps25103100830"],
+  sri: ["NTV (Telugu), crop damage in Andhra Pradesh", "https://ntvtelugu.com/story-board/montha-cyclone-devastates-andhra-pradesh-crops-homes-and-villages-submerged-886820.html"],
+  raya: ["Sambad (Odia), Rayagada, 28 Oct 2025", "https://sambad.in/leading/effect-of-cyclone-montha-rain-at-rayagada-administration-help-people-10600356"],
+  mausam: ["Mausam, India Meteorological Department journal", "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/download/7775/5949/34928"],
+  wmo: ["World Meteorological Organization", "https://wmo.int/media/news/devastating-rainfall-asia-claims-hundreds-of-lives"],
+  imdlast: ["India Meteorological Department, 2 Dec 2025", "https://rsmcnewdelhi.imd.gov.in/uploads/archive/2/2_d4c06c_Special_Tropical_Weather_Outlook_based_1800_UTC_of_02.12.2025.pdf"],
+  ruk: ["Daily Mirror, Rambuk-ela", "https://www.dailymirror.lk/news-features/The-earth-swallowed-the-sleeping-The-disaster-that-haunts-Rambuk-ela-village/131-326917"],
+  nelu: ["Sunday Times, Nelummala, 1 Mar 2026", "https://www.sundaytimes.lk/260301/news/nelummala-village-still-picking-up-the-pieces-633167.html"],
+  hada: ["Arab News, Hadabima, 4 Dec 2025", "https://www.arabnews.com/node/2625009/world"],
+  hada2: ["The Morning, Hadabima and Sarasavigama", "https://www.themorning.lk/articles/kNU9i0UpRVw2V2peSqlT"],
+  gang: ["Ada Derana, 27 Nov 2025", "https://www.adaderana.lk/news.php?nid=115235"],
+  mawa: ["The Tribune, Mawathura", "https://www.tribuneindia.com/news/cycloneditwah/sri-lankans-sift-mud-to-unearth-victims-four-days-after-deadly-cyclone-toll-now-474"],
+  bad: ["News 1st, Badulla, 27 Nov 2025", "https://www.newsfirst.lk/2025/11/27/11-missing-2-dead-badulla-hit-by-deadly-landslides"]
 };
 
 const EVENTS = [
@@ -77,16 +104,18 @@ const EVENTS = [
     empty: "No figures for this district.",
     start: "Kandy",
     legendTitle: "District Impact",
-    metrics: ["people", "deaths", "missing", "housesFull", "crops"],
+    metrics: ["people", "deaths", "sheltered", "camps", "homes", "crops"],
     totals: ["people", "deaths", "missing"],
-    hover: ["people", "deaths", "missing"],
+    hover: ["people", "deaths"],
     card: ["people", "deaths"],
     rows: ["people", "families", "deaths", "missing", "housesFull", "housesPart", "centres", "centreFamilies", "centrePeople", "crops"],
     classes: ["Very Low", "Low", "Medium", "High", "Very High"],
-    breaks: {"people": [1, 10000, 30000, 70000, 150000], "deaths": [1, 5, 15, 50, 100], "missing": [1, 5, 10, 30, 50], "housesFull": [1, 50, 200, 400, 1000], "crops": [1, 12000, 15000, 20000, 30000]},
+    breaks: {"people": [1, 10000, 30000, 70000, 150000], "deaths": [1, 5, 15, 50, 100], "missing": [1, 5, 10, 30, 50], "housesFull": [1, 50, 200, 400, 1000], "crops": [1, 5000, 10000, 20000, 30000], "sheltered": [1, 250, 1000, 5000, 15000], "camps": [1, 5, 10, 50, 150], "homes": [1, 500, 1500, 4000, 8000]},
     unit: {"crops": "hectares"},
     labels: {"crops": "Paddy land flooded"},
-    nil: {"families": "None listed", "people": "None listed", "deaths": "None listed", "missing": "None listed", "housesFull": "None listed", "housesPart": "None listed", "centres": "None listed", "centreFamilies": "None listed", "centrePeople": "None listed"},
+    // The shared measures, made from the rows above.
+    sums: {"sheltered": ["centrePeople"], "camps": ["centres"], "homes": ["housesFull", "housesPart"]},
+    nil: {"sheltered": "None listed", "camps": "None listed", "homes": "None listed", "families": "None listed", "people": "None listed", "deaths": "None listed", "missing": "None listed", "housesFull": "None listed", "housesPart": "None listed", "centres": "None listed", "centreFamilies": "None listed", "centrePeople": "None listed"},
     // EDIT FIGURES HERE
     states: {
       "Ampara": {
@@ -273,22 +302,44 @@ const EVENTS = [
     intro: "After Sri Lanka, the storm moved up along the Tamil Nadu coast and brought very heavy rain.",
     path: "The green line shows the storm's centre. Heavy rain reached well inland.",
     pathSource: "imdd",
-    warning: "These figures are for India only. They are not added to Sri Lanka's totals.\nRainfall is mostly from the India Meteorological Department. It is the wettest place reported in each district, not the district average. Other figures are from news reports, mostly quoting Tamil Nadu's disaster management minister on 30 November and 2 December 2025. Each one links to its source.\n\"No data\" means no published figure was found, not that there was no damage.\nOn 30 November the minister said about 57,000 hectares of farmland were affected in the delta districts. Only the districts named in the reports have a figure here, so the total is lower.\nCattle and homes were reported for the whole of Tamil Nadu, not by district.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.",
+    warning: "These figures are for India only. They are not added to Sri Lanka's totals.\nRainfall is mostly from the India Meteorological Department. It is the wettest place reported in each district, not the district average. Other figures are from news reports, mostly quoting Tamil Nadu's disaster management minister on 30 November and 2 December 2025. Each one links to its source.\n\"No data\" means no published figure was found, not that there was no damage.\nOn 30 November the minister said about 57,000 hectares of farmland were affected in the delta districts. Only the districts named in the reports have a figure here, so the total is lower. By 2 December the figure for the whole state was about 85,500 hectares.\nNo count of people affected in India was found, for a district or a state. People in relief camps are people who were sheltered, not everyone affected. That figure, homes damaged and cattle were reported for the whole of Tamil Nadu, not by district.\nThe camp total is from 2 December. The number of camps in each district is from 30 November, when there were 38.\nSome crop areas were published in acres and are converted here. Those for Thanjavur, Cuddalore, Karaikal and Nellore are early news reports, not official counts.\nOnly districts with a published impact figure are shown. Rainfall alone is not counted as impact.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.",
     empty: "No data for this area.",
     start: "Nagappattinam",
     legendTitle: "District Impact",
-    metrics: ["rain", "crops", "deaths", "camps"],
+    metrics: ["people", "deaths", "sheltered", "camps", "homes", "crops"],
     totals: ["deaths", "crops"],
-    facts: [["582", "Cattle lost, whole of Tamil Nadu", "jag"], ["1,601", "Homes damaged, whole of Tamil Nadu", "jag"]],
-    hover: ["rain", "deaths", "crops"],
+    // Published only for the whole state, so the map shows one figure for all of Tamil Nadu.
+    whole: {
+      name: "Tamil Nadu",
+      at: [10.95, 78.25],
+      districts: ["Ariyalur", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kancheepuram", "Kanniyakumari", "Karur", "Krishnagiri", "Madurai", "Nagappattinam", "Namakkal", "Perambalur", "Pudukkottai", "Ramanathapuram", "Salem", "Sivaganga", "Thanjavur", "The Nilgiris", "Theni", "Thiruvallur", "Thiruvarur", "Thoothukkudi", "Tiruchirappalli", "Tirunelveli", "Tiruppur", "Tiruvannamalai", "Vellore", "Viluppuram", "Virudunagar"],
+      figures: {"sheltered": 3534, "homes": 1601},
+      source: {"sheltered": "camp54", "homes": "jag"}
+    },
+    facts: [["3,534", "People in 54 relief camps, whole of Tamil Nadu", "camp54"], ["582", "Cattle lost, whole of Tamil Nadu", "jag"], ["1,601", "Homes damaged, whole of Tamil Nadu", "jag"]],
+    hover: ["people", "deaths"],
     card: ["deaths", "crops"],
-    rows: ["deaths", "crops", "rain", "camps", "evacuated"],
+    rows: ["people", "deaths", "sheltered", "camps", "homes", "crops", "rain", "evacuated", "fed", "cut"],
+    rare: ["evacuated", "fed", "cut"],
     classes: ["Very Low", "Low", "Medium", "High", "Very High"],
     breaks: {"rain": [1, 100, 150, 200, 250], "crops": [1, 1000, 10000, 25000, 50000], "deaths": [1, 2, 3, 4, 5], "camps": [1, 3, 6, 9, 12]},
     unit: {"crops": "hectares", "rain": "mm"},
-    labels: {"crops": "Farmland flooded", "rain": "Highest rainfall", "evacuated": "Evacuated"},
+    labels: {"crops": "Farmland flooded", "rain": "Highest rainfall", "evacuated": "Evacuated", "fed": "People given food", "cut": "Villages cut off"},
     // EDIT FIGURES HERE
     states: {
+      "Cuddalore": {
+        place: "Tamil Nadu",
+        evacuated: null, deaths: null, crops: { n: 2023, text: "About 2,023" }, rain: { n: 120, text: "About 120" }, camps: null,
+        notes: {crops: "5,000 acres of paddy under water near Chidambaram only.", rain: "Sethiathope, 24 hours to 8:30 am on 30 November."},
+        source: {crops: "chid", rain: "imdd"}
+      },
+      "Puducherry": {
+        place: "Union territory. Puducherry, Karaikal, Mahe and Yanam are drawn as one area.",
+        what: "Waves over 10 feet high eroded the coast at Nallavadu. Fishermen moved more than 500 boats away from the shore.",
+        evacuated: null, deaths: null, crops: { n: 6070, text: "About 6,070" }, rain: { n: 190, text: "About 190" }, camps: null,
+        notes: {crops: "15,000 acres of paddy under water in Karaikal.", rain: "Karaikal, 24 hours to 8:30 am on 30 November. Puducherry town had about 70 mm.", camps: "91 relief centres were kept ready. No report of how many were used was found."},
+        source: {crops: "kara", camps: "air", what: "air", rain: "imdd"}
+      },
       "Nagappattinam": {
         place: "Tamil Nadu. Old district area, including today's Mayiladuthurai.",
         what: "About 9,000 acres of salt pans were damaged around Vedaranyam.",
@@ -304,9 +355,10 @@ const EVENTS = [
       },
       "Thanjavur": {
         place: "Tamil Nadu",
-        evacuated: null, deaths: 1, crops: null, rain: { n: 120, text: "About 120" }, camps: 2,
-        notes: {deaths: "M. Renuka, 20, was killed when a wall collapsed near Kumbakonam.", crops: "No official figure found. A political party (CPI) said 13,100 acres were under water.", rain: "Kurungulam, 24 hours to 8:30 am on 30 November."},
-        source: {deaths: "rep", camps: "uni", crops: "cpi", rain: "imdd"}
+        what: "More than 100 homes in Sundaram Meenangar stood in knee-deep water.",
+        evacuated: null, deaths: 1, crops: { n: 4553, text: "About 4,553" }, rain: { n: 120, text: "About 120" }, camps: 2,
+        notes: {deaths: "M. Renuka, 20, was killed when a wall collapsed near Kumbakonam.", crops: "11,250 acres of paddy under water, in a news report. A political party (CPI) said 13,100 acres.", rain: "Kurungulam, 24 hours to 8:30 am on 30 November."},
+        source: {deaths: "rep", camps: "uni", crops: ["thanj", "cpi"], what: "thanj2", rain: "imdd"}
       },
       "Pudukkottai": {
         place: "Tamil Nadu",
@@ -317,15 +369,9 @@ const EVENTS = [
       "Ramanathapuram": {
         place: "Tamil Nadu",
         what: "Train services were suspended. A fishing boat broke loose at Rameswaram and was pushed ashore.",
-        evacuated: { n: 40, text: "About 40" }, deaths: null, crops: null, rain: { n: 130, text: "About 130" }, camps: 2,
-        notes: {evacuated: "From the Dhanushkodi fishing settlement to a school in Rameswaram.", rain: "Tondi and Thangachimadam, 24 hours to 8:30 am on 30 November."},
-        source: {evacuated: "ram", camps: "uni", what: "ram", rain: "imdd"}
-      },
-      "Cuddalore": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: { n: 120, text: "About 120" }, camps: null,
-        notes: {rain: "Sethiathope, 24 hours to 8:30 am on 30 November."},
-        source: {rain: "imdd"}
+        evacuated: { n: 40, text: "About 40" }, homes: { n: 10, text: "More than 10" }, deaths: null, crops: null, rain: { n: 130, text: "About 130" }, camps: 2,
+        notes: {homes: "On the coast at Pamban, in rough seas.", evacuated: "From the Dhanushkodi fishing settlement to a school in Rameswaram.", rain: "Tondi and Thangachimadam, 24 hours to 8:30 am on 30 November."},
+        source: {homes: "pamban", evacuated: "ram", camps: "uni", what: "ram", rain: "imdd"}
       },
       "Viluppuram": {
         place: "Tamil Nadu",
@@ -341,16 +387,9 @@ const EVENTS = [
       },
       "Chennai": {
         place: "Tamil Nadu",
-        what: "The city corporation gave food to 32,500 people on 30 November and 83,600 on 1 December.",
-        evacuated: null, deaths: null, crops: null, rain: { n: 260, text: "About 260" }, camps: null,
-        notes: {rain: "Parrys Corner and Ennore, 24 hours to 8:30 am on 2 December. The city average was 154 mm."},
-        source: {rain: "dhc", what: "tric"}
-      },
-      "Thiruvallur": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: { n: 210, text: "About 210" }, camps: null,
-        notes: {rain: "Ponneri, 24 hours to 2 December."},
-        source: {rain: "dtn"}
+        fed: { n: 83600, text: "83,600 on 1 December" }, evacuated: null, deaths: null, crops: null, rain: { n: 260, text: "About 260" }, camps: null,
+        notes: {fed: "By the city corporation. It was 32,500 on 30 November.", rain: "Parrys Corner and Ennore, 24 hours to 8:30 am on 2 December. The city average was 154 mm."},
+        source: {rain: "dhc", fed: "tric"}
       },
       "Kancheepuram": {
         place: "Tamil Nadu. Old district area. The figures are for today's Chengalpattu.",
@@ -364,43 +403,11 @@ const EVENTS = [
         notes: {},
         source: {camps: "uni"}
       },
-      "Virudunagar": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: { n: 80, text: "About 80" }, camps: null,
-        notes: {rain: "Sivakasi, 24 hours to 8:30 am on 30 November."},
-        source: {rain: "imdd"}
-      },
-      "Tiruchirappalli": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: { n: 80, text: "About 80" }, camps: null,
-        notes: {rain: "Nandhiyar Head, 24 hours to 8:30 am on 30 November."},
-        source: {rain: "imdd"}
-      },
-      "Sivaganga": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: { n: 70, text: "About 70" }, camps: null,
-        notes: {rain: "Devakottai, 24 hours to 8:30 am on 30 November."},
-        source: {rain: "imdd"}
-      },
-      "Tirunelveli": {
-        place: "Tamil Nadu",
-        evacuated: null, deaths: null, crops: null, rain: null, camps: null,
-        notes: {crops: "No official figure found. Farmers in Cheranmahadevi said plantations over 350 acres had collapsed."},
-        source: {crops: "dtn"}
-      },
-      "Puducherry": {
-        place: "Union territory. Puducherry, Karaikal, Mahe and Yanam are drawn as one area.",
-        what: "Waves over 10 feet high eroded the coast at Nallavadu. Fishermen moved more than 500 boats away from the shore.",
-        evacuated: null, deaths: null, crops: null, rain: { n: 190, text: "About 190" }, camps: null,
-        notes: {rain: "Karaikal, 24 hours to 8:30 am on 30 November. Puducherry town had about 70 mm.", camps: "91 relief centres were kept ready. No report of how many were used was found."},
-        source: {camps: "air", what: "air", rain: "imdd"}
-      },
       "Nellore": {
         place: "Andhra Pradesh. Old district area, including parts of today's Tirupati district.",
-        what: "About 20 to 30 villages were cut off in Sullurpeta and Doravarichatram, now in Tirupati district.",
-        evacuated: null, deaths: null, crops: null, rain: { n: 214, text: "About 214" }, camps: null,
-        notes: {rain: "Venkatachalam, from 8:30 am on 2 December to 6 am on 3 December.", crops: "No area given. Nearly 80% of paddy nurseries in several parts of Nellore were under water."},
-        source: {rain: "nel", crops: "nel", what: "nel"}
+        cut: { n: 20, text: "About 20 to 30" }, evacuated: null, deaths: 1, crops: { n: 3000, text: "About 3,000" }, rain: { n: 214, text: "About 214" }, camps: null,
+        notes: {cut: "In Sullurpeta and Doravarichatram, now in Tirupati district.", rain: "Venkatachalam, from 8:30 am on 2 December to 6 am on 3 December.", deaths: "A young man was swept away at the Pottepalem culvert.", crops: "Paddy and other crops under water. Nearly 80% of paddy nurseries in several parts of Nellore were under water."},
+        source: {rain: "nel", deaths: "nel2", crops: ["nel2", "nel"], cut: "nel"}
       }
     }
   },
@@ -421,13 +428,14 @@ const EVENTS = [
     intro: "The cyclone came ashore near Narasapuram, Andhra Pradesh, around midnight on 29 October 2025.",
     path: "The green line shows the storm's centre. Heavy rain reached much further, as far as north Telangana.",
     pathSource: "imdm",
-    warning: "Figures are from news reports, mostly early district estimates from October and November 2025. Each one links to its source. Coverage is partial, so the totals include only what was published for these districts.\n\"No data\" means no published figure was found, not that there was no damage. \"At least\" means the source gave a minimum or covered only part of the district.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.\nAndhra Pradesh's state count on 29 October was three deaths. The four shown here are from local reports.\nCyclone path: 12 positions from the map author's track file. The last one is a probable forecast, so it is hollow with a dashed line.\nThe Sri Lanka and India figures come from different kinds of sources, so they are not directly comparable.\nHighest rainfall is the wettest place reported in each district, not the district average.",
+    warning: "Figures are from news reports, mostly early district estimates from October and November 2025. Each one links to its source. Telangana's crop losses are from the state Agriculture Department's list of 12 November 2025, which counts losses above 33%. Only districts with a published impact figure are shown. Rainfall alone is not counted as impact. Coverage is partial, so the totals include only what was published for these districts.\n\"No data\" means no published figure was found, not that there was no damage. \"At least\" means the source gave a minimum or covered only part of the district.\nDistricts are drawn with their 2011 boundaries. For districts that have since been split, the notes say which part a figure covers.\nAndhra Pradesh's state count on 29 October was three deaths. The four shown here are from local reports.\nCyclone path: 12 positions from the map author's track file. The last one is a probable forecast, so it is hollow with a dashed line.\nThe Sri Lanka and India figures come from different kinds of sources, so they are not directly comparable.\nHighest rainfall is the wettest place reported in each district, not the district average.",
     empty: "No data for this area.",
     start: "East Godavari",
-    marker: {"lat": 16.35, "lng": 81.7, "label": "Landfall"},
+    marker: {"lat": 16.35, "lng": 81.7, "label": "Landfall, 29 Oct", "text": "Near Narasapuram, Andhra Pradesh, around midnight on 29 October 2025.", "source": ["imdm"]},
     legendTitle: "District Impact",
     metrics: ["evacuated", "crops", "deaths", "animals", "houses", "rain"],
     totals: ["evacuated", "crops", "deaths", "animals"],
+    facts: [["18,00,000", "People affected, whole of Andhra Pradesh, early figure", "etvap"]],
     hover: ["evacuated", "deaths", "crops"],
     card: ["evacuated", "deaths"],
     rows: ["people", "evacuated", "deaths", "injuries", "animals", "crops", "horti", "houses", "roads", "power", "camps", "medical", "rain", "loss"],
@@ -437,6 +445,36 @@ const EVENTS = [
     labels: {"houses": "Houses damaged", "evacuated": "Evacuated or sheltered", "rain": "Highest rainfall"},
     // EDIT FIGURES HERE
     states: {
+      "Adilabad": {
+        place: "Telangana. Old district area.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: 363, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 100, text: "About 100" }, loss: null,
+        notes: {crops: "Loss above 33%, in acres: Mancherial 570, Nirmal 252, Adilabad 62 and Komaram Bheem Asifabad 13.", rain: "Mudhole, in today's Nirmal, 24 hours to 8:30 am on 30 October."},
+        source: {crops: "tel27", rain: "imdm"}
+      },
+      "Nizamabad": {
+        place: "Telangana. Old district area.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: 101, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 140, text: "About 140" }, loss: null,
+        notes: {crops: "Loss above 33%, in acres: Nizamabad 250. None was listed for Kamareddy.", rain: "Armur and Nandipet, 24 hours to 8:30 am on 30 October."},
+        source: {crops: "tel27", rain: "imdm"}
+      },
+      "Rangareddy": {
+        place: "Telangana. Old district area.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: 343, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
+        notes: {crops: "Loss above 33%, in acres: Vikarabad 523, Rangareddy 316 and Medchal-Malkajgiri 7."},
+        source: {crops: "tel27"}
+      },
+      "Srikakulam": {
+        place: "Andhra Pradesh",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: { n: 350, text: "About 350" }, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
+        notes: {crops: "First estimate."},
+        source: {crops: "sri"}
+      },
+      "Rayagada": {
+        place: "Odisha",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: 2, roads: null, power: null, camps: null, medical: null, rain: 119.8, loss: null,
+        notes: {houses: "Partly damaged, in Gudari and Ramnaguda.", rain: "Rayagada block, 24 hours to 8 am on 29 October."},
+        source: {houses: "raya", rain: "obus"}
+      },
       "Chittoor": {
         place: "Andhra Pradesh. The figures are for today's Tirupati district, which was partly in old Chittoor. Crops also include today's Chittoor.",
         people: { n: 2000, text: "Nearly 2,000" }, evacuated: 1698, deaths: 0, injuries: null, animals: 73, crops: { n: 214, text: "About 214" }, horti: 1.6, houses: 21, roads: 267, power: "Yes", camps: 38, medical: null, rain: null, loss: 38.21,
@@ -451,9 +489,9 @@ const EVENTS = [
       },
       "Guntur": {
         place: "Andhra Pradesh. Old district area, including today's Palnadu and Bapatla.",
-        people: null, evacuated: { n: 9451, text: "At least 9,451" }, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: { n: 153, text: "At least 153" }, medical: null, rain: null, loss: null,
-        notes: {evacuated: "People in shelters in today's Guntur only. No figures found for Palnadu or Bapatla.", camps: "Today's Guntur only."},
-        source: {camps: "gun", evacuated: "gun"}
+        people: null, evacuated: { n: 9451, text: "At least 9,451" }, deaths: null, injuries: null, animals: null, crops: { n: 16859, text: "At least 16,859" }, horti: null, houses: null, roads: null, power: null, camps: { n: 153, text: "At least 153" }, medical: null, rain: null, loss: null,
+        notes: {crops: "About 20,000 acres of paddy under water in Guntur and 21,658 acres of cotton in Palnadu. No area found for Bapatla.", evacuated: "People in shelters in today's Guntur only. No figures found for Palnadu or Bapatla.", camps: "Today's Guntur only."},
+        source: {crops: "gun2", camps: "gun", evacuated: "gun"}
       },
       "Krishna": {
         place: "Andhra Pradesh. Old district area, including today's NTR district.",
@@ -463,21 +501,15 @@ const EVENTS = [
       },
       "Nellore": {
         place: "Andhra Pradesh",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
-        notes: {deaths: "K. Jayamma was washed away near Gotlapalem, Manubolu. The report said the body had not been found."},
-        source: {deaths: "dead4"}
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: 144, medical: null, rain: null, loss: null,
+        notes: {camps: "Rehabilitation centres open from the night of 26 October, before landfall.", deaths: "K. Jayamma was washed away near Gotlapalem, Manubolu. The report said the body had not been found."},
+        source: {camps: "hansn", deaths: "dead4"}
       },
       "Prakasam": {
         place: "Andhra Pradesh",
         people: null, evacuated: 5393, deaths: 0, injuries: null, animals: 27, crops: 12570, horti: null, houses: 215, roads: null, power: null, camps: 112, medical: null, rain: null, loss: null,
         notes: {deaths: "The district reported no deaths.", crops: "Given to the central government team in November. The first estimate was 10,274."},
         source: {animals: "pra", deaths: "pra", crops: "pra2", evacuated: "pra", houses: "pra", camps: "pra"}
-      },
-      "Srikakulam": {
-        place: "Andhra Pradesh",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
-        notes: {},
-        source: {}
       },
       "Visakhapatnam": {
         place: "Andhra Pradesh. Old district area, including today's Anakapalli.",
@@ -488,15 +520,16 @@ const EVENTS = [
       },
       "West Godavari": {
         place: "Andhra Pradesh. Old district area, including today's Eluru.",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: { n: 16, text: "At least 16" }, medical: null, rain: { n: 90, text: "About 90" }, loss: null,
-        notes: {rain: "Polavaram, in today's Eluru, 24 hours to 8:30 am on 30 October.", camps: "Opened in today's West Godavari before landfall.", evacuated: "The plan was to move 10,000 people in today's West Godavari. No report of the final number was found."},
-        source: {rain: "imdm", camps: "evac50", evacuated: "evac50"}
+        what: "About 40 families in Kaikaluru, Eluru, were moved to relief camps.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: { n: 1, text: "At least 1" }, roads: null, power: null, camps: { n: 16, text: "At least 16" }, medical: null, rain: { n: 90, text: "About 90" }, loss: null,
+        notes: {houses: "A house collapsed in Vadlakutithippa, Eluru.", rain: "Polavaram, in today's Eluru, 24 hours to 8:30 am on 30 October.", camps: "Opened in today's West Godavari before landfall.", evacuated: "The plan was to move 10,000 people in today's West Godavari. No report of the final number was found."},
+        source: {houses: "etvap", what: "etvap", rain: "imdm", camps: "evac50", evacuated: "evac50"}
       },
       "Gajapati": {
         place: "Odisha",
-        people: null, evacuated: { n: 10000, text: "Over 10,000" }, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: "Yes", camps: null, medical: null, rain: 150.5, loss: null,
-        notes: {evacuated: "The most of any district in Odisha.", rain: "Goshani block.", camps: "No district figure found. Odisha opened 2,048 centres in eight districts."},
-        source: {rain: "dte", evacuated: "dte", camps: "opost", power: "trib"}
+        people: null, evacuated: { n: 10000, text: "Over 10,000" }, deaths: null, injuries: 1, animals: null, crops: null, horti: null, houses: { n: 1, text: "At least 1" }, roads: null, power: "Yes", camps: null, medical: null, rain: 150.5, loss: null,
+        notes: {injuries: "When a mud house collapsed in Mohana.", houses: "A mud house in Mohana.", evacuated: "The most of any district in Odisha.", rain: "Goshani block.", camps: "No district figure found. Odisha opened 2,048 centres in eight districts."},
+        source: {injuries: "ndrum", houses: "ndrum", rain: "dte", evacuated: "dte", camps: "opost", power: "trib"}
       },
       "Ganjam": {
         place: "Odisha",
@@ -510,35 +543,23 @@ const EVENTS = [
         notes: {houses: "Mud houses in Narayanpatna.", horti: "No damage figure found. About 3,500 hectares of potato were planted, and an official said there was no major crop damage."},
         source: {horti: "potato", houses: "kor"}
       },
-      "Malkangiri": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
-        notes: {},
-        source: {}
-      },
-      "Chennai": {
-        place: "Tamil Nadu",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: 215, medical: 574, rain: 8.8, loss: null,
-        notes: {camps: "Set up by Greater Chennai Corporation.", rain: "Nungambakkam and Meenambakkam, in the 12 hours to 5:30 pm on 28 October."},
-        source: {rain: "chr", medical: "chen", camps: "chen"}
-      },
       "Khammam": {
         place: "Telangana. Old district area, including today's Bhadradri Kothagudem.",
-        people: null, evacuated: { n: 520, text: "Over 520" }, deaths: null, injuries: null, animals: null, crops: 25840, horti: null, houses: null, roads: null, power: null, camps: 6, medical: null, rain: null, loss: null,
-        notes: {evacuated: "People in six centres, by 31 October.", deaths: "No confirmed death found. Truck driver Arepalli Murali was swept away at Jannaram on 29 October and was still missing that night.", crops: "Khammam 62,400 acres and Bhadradri Kothagudem 1,452 acres. Early figures."},
-        source: {deaths: "truck", crops: "tel", evacuated: "etv", camps: "etv"}
+        people: null, evacuated: { n: 520, text: "Over 520" }, deaths: null, injuries: null, animals: null, crops: 1579, horti: null, houses: null, roads: null, power: null, camps: 6, medical: null, rain: null, loss: null,
+        notes: {evacuated: "People in six centres, by 31 October.", deaths: "No confirmed death found. Truck driver Arepalli Murali was swept away at Jannaram on 29 October and was still missing that night.", crops: "Loss above 33%, in acres: Khammam 3,901. The first estimate was 63,852 acres."},
+        source: {deaths: "truck", crops: ["tel27", "tel"], evacuated: "etv", camps: "etv"}
       },
       "Nalgonda": {
-        place: "Telangana. Old district area, including today's Suryapet.",
-        people: null, evacuated: { n: 500, text: "At least 500" }, deaths: 1, injuries: null, animals: 30, crops: 43868, horti: null, houses: 50, roads: null, power: null, camps: null, medical: null, rain: { n: 190, text: "About 190" }, loss: null,
-        notes: {rain: "Atmakur, in today's Yadadri Bhuvanagiri, 24 hours to 8:30 am on 30 October.", evacuated: "Students rescued from a residential school in Kommepally, Devarakonda.", deaths: "A man hit by a falling tree at Chandupatla, in today's Suryapet.", animals: "Cattle, in today's Nalgonda.", crops: "Nalgonda 52,071 acres and Suryapet 56,330 acres. Early figures.", houses: "20 destroyed and 30 partly damaged, in today's Nalgonda."},
-        source: {rain: "imdm", animals: "etv", crops: "tel", evacuated: "stud", houses: "etv", deaths: "sury"}
+        place: "Telangana. Old district area, including today's Suryapet and Yadadri Bhuvanagiri.",
+        people: null, evacuated: { n: 500, text: "At least 500" }, deaths: 1, injuries: null, animals: 32, crops: 5324, horti: null, houses: 63, roads: null, power: null, camps: null, medical: null, rain: { n: 190, text: "About 190" }, loss: null,
+        notes: {rain: "Atmakur, in today's Yadadri Bhuvanagiri, 24 hours to 8:30 am on 30 October.", evacuated: "Students rescued from a residential school in Kommepally, Devarakonda.", deaths: "A man hit by a falling tree at Chandupatla, in today's Suryapet.", animals: "Cattle. Nalgonda 30 and Yadadri Bhuvanagiri 2.", crops: "Loss above 33%, in acres: Suryapet 7,476, Nalgonda 5,259 and Yadadri Bhuvanagiri 421. The first estimate was 1,08,401 acres.", houses: "Nalgonda 20 destroyed and 30 partly damaged, Yadadri Bhuvanagiri 13 partly damaged."},
+        source: {rain: "imdm", animals: ["etv", "yad"], crops: ["tel27", "tel"], evacuated: "stud", houses: ["etv", "yad"], deaths: "sury"}
       },
       "Warangal": {
         place: "Telangana. Old district area, including today's Hanamkonda, Mahabubabad and Jangaon.",
-        people: null, evacuated: { n: 2000, text: "About 2,000" }, deaths: 5, injuries: null, animals: { n: 145, text: "At least 145" }, crops: 87401, horti: null, houses: null, roads: null, power: "Yes", camps: 13, medical: null, rain: 419, loss: null,
-        notes: {evacuated: "Warangal and Hanamkonda.", camps: "Warangal 9 and Hanamkonda 4.", deaths: "Three in Mahabubabad, one in Hanamkonda and one in Warangal. A student was also missing.", animals: "One shepherd lost 30 sheep and another lost 110 animals, including sheep and poultry. Five cattle were lost in Hanamkonda.", crops: "Warangal 1,30,200 acres, Hanamkonda 34,718, Mahabubabad 26,029 and Jangaon 25,025. Early figures.", rain: "Bheemadevarapalle, Hanamkonda.", power: "Two transformers and 26 poles in Hanamkonda."},
-        source: {animals: ["war5", "fringe"], crops: "tel", rain: "stud", evacuated: "shel", deaths: "war5", camps: "shel", power: "fringe"}
+        people: null, evacuated: { n: 2000, text: "About 2,000" }, deaths: 5, injuries: null, animals: { n: 145, text: "At least 145" }, crops: 19547, horti: null, houses: null, roads: null, power: "Yes", camps: 13, medical: null, rain: 419, loss: null,
+        notes: {evacuated: "Warangal and Hanamkonda.", camps: "Warangal 9 and Hanamkonda 4.", deaths: "Three in Mahabubabad, one in Hanamkonda and one in Warangal. A student was also missing.", animals: "One shepherd lost 30 sheep and another lost 110 animals, including sheep and poultry. Five cattle were lost in Hanamkonda.", crops: "Loss above 33%, in acres: Warangal 19,736, Hanamkonda 11,310, Jangaon 8,457, Mahabubabad 8,318 and Jayashankar Bhupalpally 481. The first estimate was 2,15,972 acres.", rain: "Bheemadevarapalle, Hanamkonda.", power: "Two transformers and 26 poles in Hanamkonda."},
+        source: {animals: ["war5", "fringe"], crops: ["tel27", "tel"], rain: "stud", evacuated: "shel", deaths: "war5", camps: "shel", power: "fringe"}
       },
       "Kurnool": {
         place: "Andhra Pradesh. The figures are for today's Nandyal district only.",
@@ -554,65 +575,23 @@ const EVENTS = [
         notes: {horti: "This is also counted in crops.", loss: "Damage to public property."},
         source: {evacuated: "north", crops: "north", horti: "north", houses: "north", roads: "north", camps: "north", loss: "north", what: "north"}
       },
-      "Rayagada": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: 119.8, loss: null,
-        notes: {rain: "Rayagada block, 24 hours to 8 am on 29 October."},
-        source: {rain: "obus"}
-      },
-      "Mayurbhanj": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 90, text: "About 90" }, loss: null,
-        notes: {rain: "Nawana, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
-      },
-      "Baleshwar": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 90, text: "About 90" }, loss: null,
-        notes: {rain: "Gobindpur, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
-      },
-      "Cuttack": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 80, text: "About 80" }, loss: null,
-        notes: {rain: "Banki, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
-      },
-      "Dhenkanal": {
-        place: "Odisha",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 70, text: "About 70" }, loss: null,
-        notes: {rain: "Bhuban, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
-      },
       "Karimnagar": {
-        place: "Telangana. Crop figure is for today's Karimnagar only.",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: { n: 9530, text: "At least 9,530" }, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 310, text: "About 310" }, loss: null,
-        notes: {crops: "23,549 acres, from 21,462 farmers. Early figure.", rain: "Chigurumamidi, 24 hours to 8:30 am on 30 October."},
-        source: {crops: "tel", rain: "imdm"}
+        place: "Telangana. Old district area.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: 5134, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 310, text: "About 310" }, loss: null,
+        notes: {crops: "Loss above 33%, in acres: Karimnagar 11,473, Jagtial 1,157 and Rajanna Sircilla 55. The first estimate was 23,549 acres.", rain: "Chigurumamidi, 24 hours to 8:30 am on 30 October."},
+        source: {crops: ["tel27", "tel"], rain: "imdm"}
       },
       "Mahbubnagar": {
-        place: "Telangana. Old district area. Crop figure covers today's Mahabubnagar and Nagarkurnool.",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: { n: 13851, text: "At least 13,851" }, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
-        notes: {crops: "Nagarkurnool 33,559 acres and Mahabubnagar 668 acres. Early figures."},
-        source: {crops: "tel"}
+        place: "Telangana. Old district area.",
+        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: 10468, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: null, loss: null,
+        notes: {crops: "Loss above 33%, in acres: Nagarkurnool 23,509, Wanaparthy 1,884, Mahabubnagar 463 and Jogulamba Gadwal 12. The first estimate was 34,227 acres."},
+        source: {crops: ["tel27", "tel"]}
       },
       "Medak": {
-        place: "Telangana. The figures are for today's Siddipet, mostly part of old Medak.",
-        people: null, evacuated: null, deaths: { n: 2, text: "At least 2" }, injuries: null, animals: null, crops: { n: 754, text: "At least 754" }, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 200, text: "About 200" }, loss: null,
-        notes: {deaths: "A couple on a two-wheeler were swept away at an overflowing stream.", crops: "1,863 acres. Early figure.", rain: "Nanganur, 24 hours to 8:30 am on 30 October."},
-        source: {deaths: "pti6", crops: "tel", rain: "imdm"}
-      },
-      "Nizamabad": {
-        place: "Telangana",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 140, text: "About 140" }, loss: null,
-        notes: {rain: "Armur and Nandipet, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
-      },
-      "Adilabad": {
         place: "Telangana. Old district area.",
-        people: null, evacuated: null, deaths: null, injuries: null, animals: null, crops: null, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 100, text: "About 100" }, loss: null,
-        notes: {rain: "Mudhole, in today's Nirmal, 24 hours to 8:30 am on 30 October."},
-        source: {rain: "imdm"}
+        people: null, evacuated: null, deaths: { n: 2, text: "At least 2" }, injuries: null, animals: null, crops: 4763, horti: null, houses: null, roads: null, power: null, camps: null, medical: null, rain: { n: 200, text: "About 200" }, loss: null,
+        notes: {deaths: "In today's Siddipet. A couple on a two-wheeler were swept away at an overflowing stream.", crops: "Loss above 33%, in acres: Siddipet 5,277, Sangareddy 4,858 and Medak 1,634. The first estimate was 1,863 acres.", rain: "Nanganur, 24 hours to 8:30 am on 30 October."},
+        source: {deaths: "pti6", crops: ["tel27", "tel"], rain: "imdm"}
       }
     }
   }
@@ -635,9 +614,29 @@ const CYCLONES = [
     path: "The green line shows the storm's centre. Rain, floods and landslides reached much further.",
     pathSource: "pdna",
     start: "Kandy",
-    metrics: ["deaths", "crops", "people", "missing", "housesFull", "rain", "camps"],
-    labels: {"crops": "Farmland flooded"},
-    hints: {"crops": "Paddy land only in Sri Lanka."}
+    metrics: ["deaths", "people", "crops", "camps", "sheltered", "homes"],
+    labels: {"crops": "Farmland flooded", "sheltered": "People in shelters", "camps": "Relief camps", "homes": "Homes damaged"},
+    hints: {
+      "people": "No count of people affected was published for India.",
+      "sheltered": "Sri Lanka on 11 December. India on 2 December, for the whole of Tamil Nadu only.",
+      "camps": "Sri Lanka's safety centres on 11 December. India's relief camps on 30 November.",
+      "homes": "Destroyed and partly damaged homes. India's figure is for the whole of Tamil Nadu only.",
+      "crops": "Paddy land only in Sri Lanka."
+    },
+    marker: {"lat": 7.2, "lng": 81.8, "label": "Landfall, 27 Nov", "text": "East coast of Sri Lanka, between Pottuvil and Batticaloa, 27 November 2025. The point is the first position the India Meteorological Department gave over the coast, at 2:30 pm. The World Meteorological Organization also gives 27 November. Sri Lanka's needs assessment gives 28 November.", "source": ["mausam", "wmo", "pdna"]},
+    markerNote: ["No landfall is marked in India. The storm weakened off the Tamil Nadu coast. On the night of 2 December it was about 25 km out at sea, and by the next morning only a low pressure area was left over the coast.", "imdlast", "mausam"],
+    // Main landslides named in published reports. Points are villages or towns from OpenStreetMap and Wikipedia, so they are approximate.
+    slides: [
+      {"name": "Nelummala", "lat": 7.3521, "lng": 80.9506, "text": "31 people died in this village in Minipe, Kandy, on 27 November.", "near": "Shown at Hasalaka, the nearest town.", "source": ["nelu"]},
+      {"name": "Rambuk-ela", "lat": 7.4295, "lng": 80.5889, "text": "29 deaths were confirmed by a local mosque federation. The landslide hit this village near Alawathugoda, Kandy, late on 28 November.", "source": ["ruk"]},
+      {"name": "Hadabima", "lat": 7.2241, "lng": 80.6181, "text": "24 people were buried in this village near Peradeniya, Kandy, on 27 November.", "near": "Shown at Sarasavigama, the village just below.", "source": ["hada", "hada2"]},
+      {"name": "Gangoda", "side": "left", "lat": 7.3087, "lng": 80.8924, "text": "The village in Ududumbara, Kandy, was buried. Nearly 20 people were reported missing on 27 November.", "source": ["gang", "st"]},
+      {"name": "Thulhiriya", "lat": 7.2710, "lng": 80.2205, "text": "At least 9 people died and 21 were missing at Monroviyawatte, Kegalle, by 29 November.", "near": "Shown at Thulhiriya town.", "source": ["st"]},
+      {"name": "Munwatta", "lat": 7.1152, "lng": 80.8121, "text": "6 people died and 4 were missing in this part of Walapane, Nuwara Eliya, in the last days of November.", "source": ["st"]},
+      {"name": "Nawalapitiya", "side": "left", "lat": 7.0559, "lng": 80.5350, "text": "3 members of one family died on Old Railway Yard Road, in Kandy district.", "near": "Shown at the town centre.", "source": ["st"]},
+      {"name": "Mawathura", "side": "bottom", "lat": 7.0883, "lng": 80.5737, "text": "13 homes were flattened in this Kandy village. The report gives no number of deaths.", "source": ["mawa"]},
+      {"name": "Kahataruppa", "lat": 7.0261, "lng": 81.1142, "text": "One of several landslides in Badulla district. Together they left 2 dead and 11 missing by 27 November.", "source": ["bad"]}
+    ]
   },
   {
     id: "montha",
