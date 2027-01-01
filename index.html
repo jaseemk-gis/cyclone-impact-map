@@ -1,44 +1,52 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Interactive Cyclone Impact Map</title>
-<meta name="claude:search" content="Interactive cyclone impact map. The dashboard opens on a world map with Cyclone Ditwah in Sri Lanka and Cyclone Montha in India. Click one to zoom to its districts and see the cyclone track. Hover over or tap an area to read people affected, deaths, missing, houses, animals and money lost, with sources. Has layers to switch on and off, and a District Impact legend. Also known as a choropleth or cyclone loss map.">
+<meta name="claude:search" content="Interactive cyclone impact map. The dashboard opens on a world map with Cyclone Ditwah in Sri Lanka and India and Cyclone Montha in India. Click one to zoom to its districts and see the cyclone track. Hover over or tap an area to read people affected, deaths, missing, houses, animals and money lost, with sources. Has layers to switch on and off, and a District Impact legend. Also known as a choropleth or cyclone loss map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap">
 <style>
-:root{--bg:#fff;--ink:#1d2426;--soft:#5a666a;--line:#d9dedf;--sea:#a9cbe0;--near:#f3efe4;--land:#f7f6f2;--edge:#7a5a1c;--act:#2474ba;--c1:#f2e26b;--c2:#f3c452;--c3:#f0993a;--c4:#e06a33;--c5:#cf2b38}
-.red{--c1:#f8dfd0;--c2:#f2aa9c;--c3:#e6695c;--c4:#c43a26;--c5:#861c22;--edge:#8a5a50}
+:root{--bg:#fff;--page:#e9efee;--tile:#eff5f4;--head:#12343f;--ink:#16282e;--soft:#4c6067;--line:#d3dedd;--sea:#70a0b4;--l1:#1b2b2e;--l2:#7a3b12;--l3:#6d6a55;--lbg:#dfe4c4;--land:#edeccf;--edge:#6d5526;--act:#0e6e68;--tint:#dcecea;--c1:#f2e26b;--c2:#f3c452;--c3:#f0993a;--c4:#e06a33;--c5:#cf2b38}
+.red{--c1:#f8dfd0;--c2:#f2aa9c;--c3:#e6695c;--c4:#c43a26;--c5:#861c22;--edge:#7a4a42}
+/* Borders turn light on the satellite picture and dark on the terrain. */
+.sat{--sea:#0b2642;--l1:#fff;--l2:#ffd57a;--l3:#e8efe6;--lbg:#33492f}
 *{box-sizing:border-box;min-width:0}
-body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body{color-scheme:light;margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
 h1{font-size:28px}h2{font-size:28px}p{margin:0}a{color:var(--act)}
-section{padding:18px max(16px,3vw)}#side p{color:var(--soft);margin-top:6px}
+section{padding:22px max(16px,3vw)}section>*{max-width:1100px}.top{background:var(--head);color:#fff;margin:-20px -20px 0;padding:20px;border-bottom:4px solid var(--c3)}.top p{color:#cfe0e1;margin-top:8px}#side .top p{color:#cfe0e1}#path{font-size:14.5px;line-height:1.45;padding:8px 10px;border-radius:6px;background:#ffffff14;border-left:4px solid #58b377}#path a{color:#a9dfd8}#path:empty{display:none}
 .bar{margin-top:14px;display:grid;gap:14px}[hidden]{display:none!important}.set{display:flex;flex-wrap:wrap;gap:6px}
 #side button{padding:0 11px}button,select{font:600 15px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
-select{font-size:16px;width:100%}button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--bg)}
+select{font-size:16px;width:100%}button:hover{border-color:var(--act)}button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--bg)}
 :focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 main{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;height:100vh;height:100dvh;min-height:560px;background:var(--sea)}
 .hold{position:relative}#map{height:100%;background:var(--sea);font:inherit}
-aside,#side{background:var(--bg);padding:20px;margin:12px;border-radius:12px;box-shadow:0 2px 10px #0003;overflow:auto}#side{margin-right:0}aside{margin-left:0;align-self:start;max-height:calc(100% - 24px)}
-aside h2{margin:16px 0 8px}dl{margin:14px 0;display:grid}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+aside,#side{background:var(--bg);padding:20px;margin:12px;border-radius:12px;box-shadow:0 4px 18px #0a252e40;overflow:auto}#side{margin-right:0}aside{margin-left:0;align-self:start;max-height:calc(100% - 24px)}
+aside{border-top:4px solid var(--act)}aside label{font-weight:600}select{background:var(--tile)}aside h2{margin:16px 0 8px}dl{margin:14px 0;display:grid}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 dt{color:var(--soft)}dd{margin:0;font-weight:600}dd p{font-weight:400;font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:3px}dd .via{font-size:13px;margin-top:4px}dd.no{font-weight:400;color:var(--soft)}
-.note{margin:12px 0;padding:10px 12px;border-radius:8px;background:#fff0c9}.src{font-size:14px;color:var(--soft)}.src a{display:block;padding:5px 0}
-#sum{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}#sum:empty{display:none}#sum b{display:block;font:800 21px/1.1 "Red Hat Display",system-ui,sans-serif}#sum span{font-size:14px;color:var(--soft)}
-#rank{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}#rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;width:100%;border:0;border-radius:6px;padding:6px 8px!important;text-align:left;min-height:44px;align-content:center}#rank button:hover,#rank button[aria-current=true]{background:#e6eff6}#rank u{grid-column:1/-1;height:6px;border-radius:3px;text-decoration:none}#rank span{font-weight:400}
+#warn{white-space:pre-line;max-width:75ch;margin:10px 0 16px}.note{margin:12px 0;padding:10px 12px;border-radius:8px;background:#fff0c9}.src{font-size:14px;color:var(--soft)}.src a{display:block;padding:5px 0}
+#sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}#sum:empty{display:none}#sum>div{background:var(--tile);border-radius:8px;padding:10px 12px;border-left:3px solid var(--act)}#sum a{display:block;font-size:13px}#sum b{display:block;font:800 21px/1.1 "Red Hat Display",system-ui,sans-serif}#sum span{font-size:14px;color:var(--soft)}
+#rank{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}#rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;width:100%;border:0;border-radius:6px;padding:6px 8px!important;text-align:left;min-height:44px;align-content:center}#rank button:hover,#rank button[aria-current=true]{background:var(--tint)}#rank u{grid-column:1/-1;height:6px;border-radius:3px;text-decoration:none}#rank span{font-weight:400}
 .key{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.key small{display:block;font-size:15px;color:var(--soft);margin:2px 0 8px}.key span{display:flex;align-items:center;gap:12px;min-height:31px;line-height:1.25}.key em{font-style:normal;color:var(--soft);margin-left:auto;font-size:14px;white-space:nowrap}
 .key i{width:16px;height:27px;border-radius:3px;border:1px solid var(--edge);flex:none}
-.leaflet-container path.land{fill:var(--near);fill-opacity:1;stroke:#c9c3b2;stroke-width:.8}path.land.quiet{stroke:none!important}
-.leaflet-container path.lines{stroke:var(--ink);stroke-width:1.8;fill:none}.leaflet-container path.halo{stroke:#fff;stroke-width:5;fill:none}.leaflet-container path.way{stroke:#1f7a3d;stroke-width:2.5;fill:none}.leaflet-container path.way.fc{stroke-dasharray:5 5}
+/* Three levels of border: country (dark, thick), state (brown), district (thin, pale). */
+.leaflet-container path.land,.leaflet-container path.edge{fill:none;stroke:var(--l1);stroke-opacity:.9;stroke-width:1}.mid path.land,.mid path.edge{stroke-width:1.8}.close path.land,.close path.edge{stroke-width:2.6}
+.leaflet-container path.dl{fill:none;stroke:var(--l3);stroke-opacity:.75;stroke-width:.7}path.land.quiet{stroke:none!important}
+.leaflet-container path.lines{stroke:var(--l2);stroke-opacity:.9;stroke-width:1.2;fill:none}.leaflet-container path.lines.own{stroke-width:1.9;stroke-opacity:1}.leaflet-container path.lines.under{stroke:#2b1508;stroke-width:4;stroke-opacity:0}.sat path.lines.under{stroke-opacity:.75!important}.leaflet-container path.halo{stroke:#fff;stroke-width:5;fill:none}.leaflet-container path.way{stroke:#1f7a3d;stroke-width:2.5;fill:none}.leaflet-container path.way.fc{stroke-dasharray:5 5}
 .leaflet-container path.dot{fill:#1f7a3d;fill-opacity:1;stroke:#fff;stroke-width:1.5}.leaflet-container path.dot.fc{fill:#fff;stroke:#1f7a3d;stroke-width:2}
-.small path.dot,.small .day,.nonames .lab,.notrack .day{display:none}.noimpact path.st{fill:var(--land)!important}.world .leaflet-tooltip.day{display:none}
-.leaflet-tooltip.day{background:none;box-shadow:none;padding:0;font-size:12px;color:#10502a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
-.spot{width:0!important;height:0!important}.spot i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
-.spot b{position:absolute;left:12px;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #0004;font:600 15px/1.2 "Red Hat Text",system-ui,sans-serif;white-space:nowrap}.spot small{font-weight:400;font-size:13px;color:var(--soft)}.spot .up{bottom:2px}.spot .down{top:2px}.spot:hover b{background:#e6eff6}
-#back{position:absolute;z-index:900;left:12px;bottom:46px;box-shadow:0 2px 8px #0003}
-#cards{display:grid;gap:12px;margin-top:16px}#cards button{display:block;width:100%;text-align:left;padding:14px!important;font-weight:400;line-height:1.4}#cards button:hover{border-color:var(--act);background:#f4f8fb}#cards h2{font-size:21px}#cards small{display:block;font-size:14px;color:var(--soft)}#cards span{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#cards span b{display:block;font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif}#cards em{font-style:normal;font-weight:600;color:var(--act)}
-#layers{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#layers label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}#layers input{width:19px;height:19px;margin:0;accent-color:var(--act);flex:none}#title:focus{outline:0}
-body.world main{grid-template-columns:340px minmax(0,1fr)}body.world aside,body.world .bar,body.world #key,body.world #rank,body.world #layers,body.world #sum,body.world section,body:not(.world) #cards{display:none}.leaflet-tooltip.lab{background:none;box-shadow:none;padding:0;font-size:12px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}.far .lab{display:none}
-.leaflet-container path.st{fill:var(--land);fill-opacity:1;stroke:var(--edge);stroke-width:.8;outline:0}
+.small path.dot,.small .day,.nonames .lab,.notrack .day{display:none}.noimpact path.st{fill-opacity:0!important}.world .leaflet-tooltip.day{display:none}
+.leaflet-tooltip.day{background:none;box-shadow:none;padding:0;font-size:12px;color:#10502a;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;pointer-events:none}
+/* While the map flies, only the background is drawn. That keeps the movement smooth on phones. */
+.leaflet-map-pane>.leaflet-pane:not(.leaflet-terrain-pane){transition:opacity .22s}.flying .leaflet-map-pane>.leaflet-pane:not(.leaflet-terrain-pane){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s,visibility 0s .16s}
+.leaflet-terrain-pane img{max-width:none!important}
+.spot{width:0!important;height:0!important}.spot i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#c4321f;border:2px solid #fff;box-shadow:0 1px 4px #0008}
+.spot b{position:absolute;left:12px;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #0a252e66;font:600 15px/1.2 "Red Hat Text",system-ui,sans-serif;white-space:nowrap}.spot small{font-weight:400;font-size:13px;color:var(--soft)}.spot .up{bottom:2px}.spot .down{top:2px}.spot .left{left:auto;right:12px;top:-22px}.spot:hover b{background:var(--tint)}
+body.world #back{display:none}#back{position:absolute;z-index:900;left:12px;bottom:46px;background:var(--head);border-color:var(--head);color:#fff;box-shadow:0 2px 8px #0003}
+#cards{display:grid;gap:12px;margin-top:16px}#cards button{display:block;width:100%;text-align:left;padding:14px!important;font-weight:400;line-height:1.4}#cards button:hover{border-color:var(--act);background:var(--tile)}#cards h2{font-size:21px}#cards small{display:block;font-size:14px;color:var(--soft)}#cards span{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#cards span b{display:block;font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif}#cards em{font-style:normal;font-weight:600;color:var(--act)}
+#layers{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#layers label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}#layers input{width:19px;height:19px;margin:0;accent-color:var(--act);flex:none}#title:focus{outline:0}#levels{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:14.5px}#levels span{display:flex;align-items:center;gap:10px;min-height:28px;line-height:1.3}#levels i{width:34px;height:16px;border-radius:3px;flex:none;background:linear-gradient(var(--l1),var(--l1)) center/100% 3px no-repeat var(--lbg)}#levels .s{background:linear-gradient(var(--l2),var(--l2)) center/100% 2px no-repeat var(--lbg)}#levels .d{background:linear-gradient(var(--l3),var(--l3)) center/100% 1px no-repeat var(--lbg)}#levels .p{background:linear-gradient(#1f7a3d,#1f7a3d) center/100% 3px no-repeat #fff}
+#base{position:absolute;z-index:900;right:10px;top:10px;display:flex;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0a252e66}#base button{border:0;border-radius:0;min-height:40px;padding:0 12px;font-size:14px}
+body.world main{grid-template-columns:340px minmax(0,1fr)}body.world aside,body.world .bar,body.world #key,body.world #rank,body.world #layers,body.world #sum,body.world section,body:not(.world) #cards{display:none}.leaflet-tooltip.lab{background:none;box-shadow:none;padding:0;font-size:12px;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;pointer-events:none}.far .lab{display:none}.sat .leaflet-tooltip.day,.sat .leaflet-tooltip.lab.bare{color:#fff;text-shadow:0 0 2px #06202e,0 0 3px #06202e,0 0 4px #06202e,0 0 5px #06202e}
+.leaflet-container path.st{fill:var(--land);fill-opacity:0;stroke:var(--l3);stroke-opacity:.5;stroke-width:.6;outline:0}.leaflet-container path.st:is(.b1,.b2,.b3,.b4,.b5,.un){fill-opacity:.88;stroke:var(--edge);stroke-opacity:1;stroke-width:.8}
 path.st.b1{fill:var(--c1)!important}path.st.b2{fill:var(--c2)!important}path.st.b3{fill:var(--c3)!important}path.st.b4{fill:var(--c4)!important}path.st.b5{fill:var(--c5)!important}path.st.un{fill:url(#hatch)!important}
 path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 .un i,i.un{background:repeating-linear-gradient(45deg,var(--c2) 0 2px,var(--land) 2px 6px)}
@@ -46,15 +54,15 @@ path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 .leaflet-tooltip small{display:block;font-weight:400;font-size:14px}.leaflet-bar a{background:var(--bg);color:var(--ink);border-color:var(--line)}.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
 .leaflet-control-attribution.leaflet-control{background:var(--bg);color:var(--soft);font-size:11px}.leaflet-control-attribution a{color:var(--act)}
 .pin{width:14px!important;height:14px!important;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{white-space:nowrap}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-@media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{grid-template-columns:repeat(4,auto);gap:8px}#sum b{font-size:17px}#sum span{font-size:13px}#events{display:none!important}main>#key,main>#rank,main>#layers,main>#cards{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{white-space:nowrap}table{background:var(--bg)}th:first-child,td:first-child{padding-left:12px}tr:first-child th{background:var(--head);color:#fff}tr:nth-child(odd){background:var(--tile)}
+summary{color:var(--act);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{gap:6px}#sum>div{padding:7px 10px}#sum b{font-size:18px}#sum span{font-size:13px}#events{display:none!important}main>#key,main>#rank,main>#layers,#back{bottom:64px}body.world .leaflet-bottom.leaflet-right{right:auto;left:0}body.world .leaflet-bottom.leaflet-right .leaflet-control{float:left;margin-left:10px}body.world .leaflet-bottom.leaflet-right .leaflet-control-attribution{margin-left:0}main>#cards,main>#levels{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.top{margin:-16px -16px 0;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
 </style></head><body>
-<main><div id="side"><h1 id="title" tabindex="-1">Interactive Cyclone Impact Map</h1><p id="intro"></p><div id="sum"></div>
-<div class="bar"><div class="set" id="events" role="group" aria-label="Map to show"></div><div class="set" id="metrics" role="group" aria-label="Colour the map by"></div></div><div id="cards"></div><div class="key" id="key"></div><div id="layers" role="group" aria-label="Map layers"></div><div id="rank"></div></div>
-<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><button type="button" id="back">World map</button></div>
+<main><div id="side"><div class="top"><h1 id="title" tabindex="-1">Interactive Cyclone Impact Map</h1><p id="intro"></p><p id="path"></p></div><div id="sum"></div>
+<div class="bar"><div class="set" id="events" role="group" aria-label="Map to show"></div><div class="set" id="metrics" role="group" aria-label="Colour the map by"></div></div><div id="cards"></div><div class="key" id="key"></div><div id="layers" role="group" aria-label="Map layers"></div><div id="levels"><b>Lines on the map</b><span><i></i>Country border</span><span><i class="s"></i>State or province, when you zoom in</span><span><i class="d"></i>District, when you zoom in closer (Sri Lanka, Andhra Pradesh, Odisha, Tamil Nadu, Telangana)</span><span><i class="p"></i>Path of the storm's centre</span></div><div id="rank"></div></div>
+<div class="hold"><div id="map" role="application" aria-label="Interactive Cyclone Impact Map"></div><div id="base" role="group" aria-label="Background"><button type="button" data-k="satellite">Satellite</button><button type="button" data-k="terrain">Terrain</button></div><button type="button" id="back">World map</button></div>
 <aside><label for="pick" id="ask"></label><select id="pick"></select><div id="card" aria-live="polite"></div></aside></main>
-<section><p class="note" id="warn"></p><details><summary>Show every figure as a table</summary><div class="scroll"><table id="table"></table></div></details></section>
+<section><h2>About the data</h2><p id="warn"></p><details><summary>Show every figure as a table</summary><div class="scroll"><table id="table"></table></div></details></section>
 <script src="vendor/leaflet.js"></script><script src="world.js"></script><script src="tracks.js"></script><script src="data.js"></script>
 <script>
 {
@@ -106,7 +114,7 @@ function text(name, k) {
 
 const narrow = matchMedia('(max-width:1000px)');
 const touch = matchMedia('(hover: none)').matches;
-const map = L.map('map', {zoomSnap: .1, minZoom: .5, maxZoom: 9, attributionControl: true, zoomControl: false, renderer: L.svg({padding: .6})});
+const map = L.map('map', {zoomSnap: .1, maxZoom: 9, maxBoundsViscosity: 1, attributionControl: true, zoomControl: false, renderer: L.svg({padding: .6})});
 L.control.zoom({position: 'bottomright'}).addTo(map);
 map.setView([12, 80], 2);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -116,14 +124,36 @@ const CREDIT = {
   districts: 'Boundaries: <a href="https://www.naturalearthdata.com">Natural Earth</a>'
 };
 // World background. The country being shown in detail loses its outline here, so borders are not drawn twice.
-for (const [n, z] of [['world', 350], ['lines', 410], ['track', 450]]) map.createPane(n).style.zIndex = z;
+for (const [n, z] of [['terrain', 200], ['dists', 340], ['states', 345], ['world', 350], ['lines', 410], ['edge', 415], ['track', 450]]) map.createPane(n).style.zIndex = z;
+// Each background is one picture of the world with sharper ones on top. Nothing is loaded from a map service.
+const EDGE = [[-58.3248760, -180], [83.8801221, 180]], ASIA = [[2.8113712, 70.3125], [27.0591258, 92.8125]];
+const BASES = {
+  satellite: [[['satellite-world.webp', EDGE], ['satellite-south-asia.webp', ASIA], ['satellite-sri-lanka.webp', [[5.6, 79.3], [10.25, 82.2]]]],
+    'Satellite: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA</a>, <a href="https://esa-worldcover.org">ESA WorldCover</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified Copernicus Sentinel data 2021'],
+  terrain: [[['terrain-world.webp', EDGE], ['terrain-south-asia.webp', ASIA]],
+    'Terrain: <a href="https://www.naturalearthdata.com">Natural Earth</a>, <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen</a>']
+};
+let ground;
+function setBase(k) {
+  const old = ground, [files, attribution] = BASES[k];
+  ground = L.layerGroup(files.map(([f, b]) => L.imageOverlay(f, b, {pane: 'terrain', attribution}))).addTo(map);
+  if (old) old.remove();
+  document.documentElement.classList.toggle('sat', k === 'satellite');
+  for (const b of $('base').children) b.setAttribute('aria-pressed', b.dataset.k === k);
+}
+$('base').onclick = e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-pressed') !== 'true') setBase(b.dataset.k); };
+setBase('satellite');
+map.setMaxBounds(EDGE);
+// The world always fills the map area: the lowest zoom is worked out from the size of the screen.
+const TALL = (map.project(EDGE[0], 0).y - map.project(EDGE[1], 0).y) / 256;
+const cover = () => { const s = map.getSize(); map.options.minZoom = Math.ceil(Math.log2(Math.max(s.x, s.y / TALL) / 256) * 10) / 10; map.fire('zoomlevelschange'); };
 const land = {};
 L.geoJSON(WORLD, {pane: 'world', renderer: L.svg({pane: 'world', padding: 1}), interactive: false, style: {className: 'land'}, attribution: CREDIT.districts, onEachFeature: (f, l) => land[f.properties.name] = l}).addTo(map);
 // Cyclone tracks. Dots are bulletin positions; the line only joins them.
 const when = (t, zone, o) => new Intl.DateTimeFormat('en-GB', {timeZone: zone, day: 'numeric', month: 'short', ...o}).format(new Date(t));
 const clock = {hour: '2-digit', minute: '2-digit', hour12: false};
 function track(id) {
-  const t = TRACKS[id], name = EVENTS.find(e => e.id === id).short, at = p => [p.lat, p.lng];
+  const t = TRACKS[id], name = EVENTS.find(e => (e.track || e.id) === id).short, at = p => [p.lat, p.lng];
   const seen = t.points.filter(p => !p.forecast), rest = t.points.filter(p => p.forecast);
   const line = (a, c) => L.polyline(a, {pane: 'track', interactive: false, className: c, attribution: t.source}).addTo(map);
   line(seen.map(at), 'halo'); line(seen.map(at), 'way');
@@ -131,7 +161,7 @@ function track(id) {
   let day = '';
   for (const p of t.points) {
     const d = when(p.time, 'UTC'), dot = L.circleMarker(at(p), {pane: 'track', radius: 6, className: 'dot' + (p.forecast ? ' fc' : '')}).addTo(map);
-    dot.bindTooltip(`${esc(name)}<small>${p.forecast ? 'Probably a forecast position, not an observed one' : when(p.time, 'UTC', clock) + ' UTC<br>' + when(p.time, 'Asia/Kolkata', clock) + ' India and Sri Lanka time'}</small>`
+    dot.bindTooltip(`${esc(name)}, storm centre<small>${p.forecast ? 'Probably a forecast position, not an observed one' : when(p.time, 'UTC', clock) + ' UTC<br>' + when(p.time, 'Asia/Kolkata', clock) + ' India and Sri Lanka time'}</small>`
       + (p.stage ? `<small>${esc(p.stage)}</small>` : '') + `<small>Wind: ${esc(p.wind || 'not given')}</small>`);
     if (d !== day && !p.forecast) L.marker(at(p), {interactive: false, keyboard: false, icon: L.divIcon({className: '', iconSize: [0, 0]})}).bindTooltip(d, {permanent: true, direction: p.day || 'right', offset: p.day ? [0, 7] : [9, 0], className: 'day'}).addTo(map);
     day = d;
@@ -143,28 +173,72 @@ function build(kind) {
   const labels = L.layerGroup();
   const shapes = L.geoJSON(kind === 'districts' ? DISTRICTS : INDIA, {attribution: CREDIT[kind], style: {className: 'st'}, onEachFeature(f, l) {
     const n = f.properties.name; set.paths[n] = l;
-    l.bindTooltip(() => esc(n) + (!rec(n) ? '<small>No data</small>' : [...new Set([metric, ...(ev.hover || [])])].map(k => `<small>${esc(LABEL[k])}: ${esc(text(n, k))}</small>`).join('')), {sticky: true});
+    l.bindTooltip(() => esc(n) + (!ev ? '' : !rec(n) ? '<small>No data</small>' : [...new Set([metric, ...(ev.hover || [])])].map(k => `<small>${esc(LABEL[k])}: ${esc(text(n, k))}</small>`).join('')), {sticky: true});
     l.on('click', e => { picked = n; show(n); shapes.closeTooltip(); l.openTooltip(e.latlng); });
-    if (!touch) l.on('mouseover', () => show(n)).on('mouseout', () => show(picked));
+    if (touch) l.off('mouseover', l._openTooltip); // on a phone the box opens on a tap only
+    else l.on('mouseover', () => show(n)).on('mouseout', () => show(picked));
     if (f.properties.label) L.marker(f.properties.label, {interactive: false, keyboard: false, icon: L.divIcon({className: '', iconSize: [0, 0]})})
       .bindTooltip(esc(n), {permanent: true, direction: 'center', className: 'lab'}).addTo(labels);
   }});
-  const lines = L.geoJSON(window[kind.toUpperCase() + '_LINES'], {pane: 'lines', interactive: false, style: {className: 'lines'}});
-  set.all = L.layerGroup([shapes, lines, labels]);
+  const edge = L.geoJSON(OUTLINE[HOME[kind]], {pane: 'edge', interactive: false, style: {className: 'edge'}});
+  const line = className => L.geoJSON(window[kind.toUpperCase() + '_LINES'], {pane: 'lines', interactive: false, style: {className}});
+  const under = line('lines under'), lines = line('lines own');
+  set.all = L.layerGroup([shapes, under, lines, edge, labels]);
   return set;
 }
-const SETS = {};
+const SETS = {}, HOME = {districts: 'Sri Lanka', india: 'India'}, extra = {};
+// Borders by zoom: countries always, then states, then districts. The open cyclone draws its own country.
+function levels() {
+  const z = map.getZoom(), first = Math.max(3.4, map.options.minZoom + .4), c = $('map').classList;
+  c.toggle('mid', z >= first); c.toggle('close', z >= 5.5);
+  const on = (key, want, make) => {
+    if (want && !extra[key]) extra[key] = make();
+    const l = extra[key]; if (l && want !== map.hasLayer(l)) want ? l.addTo(map) : l.remove();
+  };
+  const thin = (data, pane, className) => () => L.geoJSON(data, {pane, interactive: false, style: {className}});
+  if (window.STATES) [first, 5].forEach((from, i) => on('s' + i, z >= from, thin(STATES[i], 'states', 'lines')));
+  if (window.INDIA_STATES) on('in', z >= first, thin(INDIA_STATES, 'states', 'lines'));
+  for (const k in HOME) {
+    const data = k === 'india' ? window.INDIA : window.DISTRICTS, mine = ev && ev.map === k;
+    if (!data) continue;
+    on(k + 'l', !mine && z >= first, thin(window[k.toUpperCase() + '_LINES'], 'states', 'lines'));
+    on(k + 'd', !mine && z >= 5.8, thin(data, 'dists', 'dl'));
+  }
+}
 const area = (p, e) => L.featureGroup(Object.keys(p).filter(n => e.states[n]).map(n => p[n])).getBounds();
-// A phone is too narrow for the whole world, so it starts on Europe, Africa and Asia.
-const world = () => narrow.matches ? [[-36, -18], [58, 150]] : [[-55, -168], [74, 180]];
-const pad = {padding: [14, 14], animate: false};
-const fit = () => map.fitBounds(ev ? area(paths, ev) : world(), pad);
+// Hide a district name when it would sit on top of another. Districts with data keep theirs first.
+function tidy() {
+  if (!ev || $('map').classList.contains('far')) return;
+  const all = [...document.querySelectorAll('.lab')], kept = [];
+  for (const l of all) { l.style.visibility = ''; l.classList.toggle('bare', !ev.states[l.textContent]); }
+  for (const [l, b] of all.map(l => [l, l.getBoundingClientRect()]).sort((a, b) => !!ev.states[b[0].textContent] - !!ev.states[a[0].textContent])) {
+    if (kept.some(k => b.left < k.right && b.right > k.left && b.top + 3 < k.bottom && b.bottom - 3 > k.top)) l.style.visibility = 'hidden'; else kept.push(b);
+  }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let turn = 0;
+// Where the map should be: the whole world, or the districts of one cyclone.
+const target = () => {
+  if (ev) return map._getBoundsCenterZoom(area(paths, ev), {padding: [14, 14]});
+  const zoom = map.options.minZoom;
+  return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
+};
+const fit = () => { const t = target(); map.setView(t.center, t.zoom, {animate: false}); };
+// Fly there smoothly, or jump for people who ask their device for less motion.
+async function fly() {
+  const c = $('map').classList;
+  if (still.matches) return fit();
+  c.add('flying');
+  const t = target();
+  await new Promise(done => { map.once('moveend', done); setTimeout(done, 3000); map.flyTo(t.center, t.zoom, {duration: 1.3, easeLinearity: .3}); });
+}
 map.on('zoomend', () => {
   const z = map.getZoom(), c = $('map').classList;
   c.toggle('small', z < 4.5); c.toggle('far', !ev || z < (ev.labelZoom || 7.3));
+  tidy(); levels();
 });
 map.getPane('overlayPane').insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--land)"/><rect width="2" height="6" style="fill:var(--c2)"/></pattern></defs></svg>');
-const sizer = new ResizeObserver(() => { const w = $('map').offsetWidth; map.invalidateSize(); if (w !== wide) { wide = w; fit(); } });
+const sizer = new ResizeObserver(() => { const w = $('map').offsetWidth; map.invalidateSize(); cover(); if (w !== wide || map.getZoom() < map.options.minZoom) { wide = w; fit(); } });
 let wide;
 let pin;
 
@@ -183,7 +257,7 @@ $('rank').onclick = e => {
   if (narrow.matches) $('map').scrollIntoView({block: 'start'});
 };
 // On a phone the list goes under the information box, so the map stays near the top.
-const place = () => narrow.matches ? document.querySelector('main').append($('layers'), $('rank'), $('cards')) || document.querySelector('.hold').after($('key')) : $('side').append($('cards'), $('key'), $('layers'), $('rank'));
+const place = () => narrow.matches ? document.querySelector('main').append($('layers'), $('rank'), $('cards'), $('levels')) || document.querySelector('.hold').after($('key')) : $('side').append($('cards'), $('key'), $('layers'), $('levels'), $('rank'));
 narrow.addEventListener('change', place); place();
 
 // Small source link under each figure. When one source covers the whole district it is listed once at the end.
@@ -192,8 +266,8 @@ const main = r => { const c = {}; for (const k in r.source) for (const x of srcO
 const a = x => `<a href="${esc(SOURCES[x][1])}" target="_blank" rel="noopener">${esc(SOURCES[x][0])}</a>`;
 const link = (r, k) => { const x = srcOf(r, k); return x.length && !(x.length === 1 && x[0] === main(r)) ? `<p class="via">Source: ${x.map(a).join(' and ')}</p>` : ''; };
 function show(n) {
-  for (const k in paths) paths[k].getElement().classList.toggle('on', k === n);
-  paths[n].bringToFront();
+  if (!ev) return;
+  if (layer && map.hasLayer(layer.all)) { for (const k in paths) paths[k].getElement().classList.toggle('on', k === n); paths[n].bringToFront(); }
   $('pick').value = n;
   for (const b of $('rank').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.n === n);
   const r = rec(n);
@@ -209,7 +283,7 @@ function show(n) {
   $('card').innerHTML = h;
 }
 function paint() {
-  for (const n in paths) {
+  if (map.hasLayer(layer.all)) for (const n in paths) {
     const c = paths[n].getElement().classList;
     c.remove('b1', 'b2', 'b3', 'b4', 'b5', 'un');
     const s = shade(n); if (s) c.add(s);
@@ -221,7 +295,7 @@ function paint() {
   const unit = ev.unit[metric] ? ` (${ev.unit[metric]})` : '';
   $('key').innerHTML = (ev.legendTitle ? `<b>${ev.legendTitle}</b><small>${metric === 'people' ? 'Total People Affected' : LABEL[metric] + unit}</small>` : `<b>${LABEL[metric]}${unit}</b>`) + '<div class="keys">'
     + rows.map((r, i) => `<span><i style="background:${r[0]}"></i>${ev.classes ? `${ev.classes[i]}<em>${r[1]}</em>` : r[1]}</span>`).join('')
-    + (metric === 'level' ? '' : `<span class="un"><i></i>${ev.map ? ev.nil && ev.nil[metric] || 'No data' : 'Affected or unclear, no figure'}</span>`) + (ev.map === 'districts' ? '' : '<span><i style="background:var(--land)"></i>0 reported, or not in this data</span>') + '</div>';
+    + (metric === 'level' ? '' : `<span class="un"><i></i>${ev.map ? ev.nil && ev.nil[metric] || 'No data' : 'Affected or unclear, no figure'}</span>`) + (ev.map === 'districts' ? '' : '<span><i style="background:var(--lbg)"></i>0 reported, or not in this data</span>') + '</div>';
   rank();
   for (const b of $('metrics').children) b.setAttribute('aria-pressed', b.dataset.k === metric);
 }
@@ -230,67 +304,70 @@ const total = (e, k) => {
   return Math.round(v.reduce((a, x) => a + val(x), 0)).toLocaleString(e.locale || 'en-US') + (v.some(x => /\+|least|over|more than/i.test(x.text || x)) ? '+' : '');
 };
 // District shapes are big, so each country's file is fetched only when needed.
-const FILES = {districts: 'districts-lk.js', india: 'districts-in.js'}, got = {};
+const FILES = {districts: 'districts-lk.js', india: 'districts-in.js', states: 'states.js'}, got = {};
 const get = k => got[k] || (got[k] = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = FILES[k]; s.onload = ok; s.onerror = () => { delete got[k]; no(); }; document.body.append(s);
 }));
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let turn = 0;
 async function open(e) {
   const mine = ++turn;
-  $('intro').textContent = 'Opening ' + e.short + '…';
-  try { await get(e.map); } catch { $('intro').textContent = 'The district map did not load. Check your connection and try again.'; return; }
-  const set = SETS[e.map] || (SETS[e.map] = build(e.map));
+  if (!got[e.map]) $('intro').textContent = 'Opening ' + e.short + '…';
+  try { await Promise.all([get(e.map), get('states')]); } catch { $('intro').textContent = 'The district map did not load. Check your connection and try again.'; return; }
   if (mine !== turn) return;
-  if (!ev && !still.matches) {
-    await new Promise(done => { map.once('moveend', done); map.flyToBounds(area(set.paths, e), {padding: [14, 14], duration: .9}); });
-    if (mine !== turn) return;
-  }
-  enter(e); $('title').focus({preventScroll: true});
-  if (narrow.matches) scrollTo(0, 0);
+  const old = layer, set = SETS[e.map] || (SETS[e.map] = build(e.map));
+  enter(e, set);
+  if (old && old !== set) old.all.remove();
+  $('title').focus({preventScroll: true});
+  if (narrow.matches) scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'});
+  await fly(); if (mine !== turn) return;
+  for (const n in land) land[n].getElement().classList.toggle('quiet', n === e.country);
+  set.all.addTo(map); map.fire('zoomend'); paint(); show(picked);
+  for (const k in spots) k === e.id ? spots[k].remove() : spots[k].addTo(map);
+  if (e.marker) pin = L.marker([e.marker.lat, e.marker.lng], {icon: L.divIcon({className: 'pin', iconAnchor: [7, 7]}), interactive: false, keyboard: false})
+    .bindTooltip(esc(e.marker.label), {permanent: true, direction: 'right', offset: [8, 0]}).addTo(map);
+  $('map').classList.remove('flying');
 }
-function home() {
-  turn++; map.stop(); ev = null; if (layer) layer.all.remove(); layer = null; if (pin) pin.remove(); pin = null;
-  document.body.classList.add('world'); document.documentElement.classList.remove('red');
+async function home(first) {
+  const mine = ++turn, old = layer;
+  ev = null; layer = null; if (pin) pin.remove(); pin = null;
+  document.body.classList.add('world');
+  $('title').textContent = 'Interactive Cyclone Impact Map';
+  $('path').textContent = ''; $('intro').textContent = 'Two cyclones in 2025, in Sri Lanka and India. Choose one to see what happened in each district.';
+  map.invalidateSize({pan: false}); wide = $('map').offsetWidth; cover();
+  if (old) setTimeout(() => { if (layer !== old) old.all.remove(); }, 180);
+  if (first) fit(); else await fly();
+  if (mine !== turn) return;
+  if (old) old.all.remove();
+  document.documentElement.classList.remove('red');
   for (const n in land) land[n].getElement().classList.remove('quiet');
   for (const k in spots) spots[k].addTo(map);
-  $('title').textContent = 'Interactive Cyclone Impact Map';
-  $('intro').textContent = 'Two cyclones in 2025. Choose one to see what happened in each district.';
-  map.invalidateSize(); wide = $('map').offsetWidth; fit(); map.fire('zoomend');
+  map.fire('zoomend'); $('map').classList.remove('flying');
 }
 // The other cyclone stays on the map, so people can pan across and open it.
 const spots = {};
 for (const e of EVENTS) {
-  spots[e.id] = L.marker(e.at, {title: e.short, alt: e.short, zIndexOffset: 1000, icon: L.divIcon({className: 'spot', iconSize: [0, 0], html: `<i></i><b class="${e.side}">${esc(e.short)}<small>${esc(e.country)}</small></b>`})}).on('click', () => open(e));
+  spots[e.id] = L.marker(e.at, {title: e.short + ', ' + e.country, alt: e.short + ', ' + e.country, zIndexOffset: 1000, icon: L.divIcon({className: 'spot', iconSize: [0, 0], html: `<i></i><b class="${e.side}">${esc(e.short)}<small>${esc(e.country)}</small></b>`})}).on('click', () => open(e));
 }
 $('cards').innerHTML = EVENTS.map(e => `<button type="button" data-k="${e.id}"><h2>${esc(e.short)}</h2><small>${esc(e.country)}, ${esc(e.dates)}</small><span>${e.card.map(k => `<small><b style="color:var(--ink)">${total(e, k)}</b>${e.labels && e.labels[k] || LABEL[k]}</small>`).join('')}</span><em>See the ${Object.keys(e.states).length} districts</em></button>`).join('');
 $('cards').onclick = e => { const b = e.target.closest('button'); if (b) open(EVENTS.find(x => x.id === b.dataset.k)); };
-$('back').onclick = () => { home(); $('title').focus({preventScroll: true}); };
+$('back').onclick = () => { home(); if (narrow.matches) scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'}); $('title').focus({preventScroll: true}); };
 $('layers').innerHTML = '<b>Layers</b>' + [['impact', 'District impact colours'], ['track', 'Cyclone track'], ['lines', 'State boundaries'], ['names', 'District names']].map(([k, n]) => `<label><input type="checkbox" checked data-k="${k}">${n}</label>`).join('');
 $('layers').onchange = ({target: {dataset: {k}, checked}}) => {
   if (k === 'impact' || k === 'names') $('map').classList.toggle('no' + k, !checked);
-  else map.getPane(k).style.display = checked ? '' : 'none';
+  else for (const p of k === 'lines' ? ['lines', 'states'] : [k]) map.getPane(p).style.display = checked ? '' : 'none';
   if (k === 'track') $('map').classList.toggle('notrack', !checked);
 };
-function enter(e) {
-  ev = e; document.body.classList.remove('world'); document.documentElement.classList.toggle('red', e.theme === 'red'); Object.assign(LABEL, BASE, e.labels); metric = e.metrics[0]; picked = e.start;
-  const kind = e.map || 'states';
-  if (layer) layer.all.remove();
-  for (const n in land) land[n].getElement().classList.toggle('quiet', n === e.country);
-  layer = SETS[kind] || (SETS[kind] = build(kind)); layer.all.addTo(map); paths = layer.paths;
+function enter(e, set) {
+  ev = e; layer = set; paths = set.paths; document.body.classList.remove('world'); document.documentElement.classList.toggle('red', e.theme === 'red'); Object.assign(LABEL, BASE, e.labels); metric = e.metrics[0]; picked = e.start;
+  if (pin) pin.remove(); pin = null;
   names = Object.keys(paths).filter(rec).sort();
   $('pick').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
   $('ask').textContent = 'Hover over or tap a district, or choose one';
-  map.invalidateSize(); wide = $('map').offsetWidth; fit(); map.fire('zoomend');
-  for (const k in spots) k === e.id ? spots[k].remove() : spots[k].addTo(map);
+  map.invalidateSize({pan: false}); wide = $('map').offsetWidth; cover();
   $('layers').querySelector('[data-k=lines]').nextSibling.textContent = e.lineName;
-  $('title').textContent = e.title; $('intro').textContent = e.intro; $('warn').textContent = e.warning;
-  $('sum').innerHTML = (e.totals || []).map(k => `<div><b>${total(e, k)}</b><span>${LABEL[k]}${e.unit[k] ? ` (${e.unit[k]})` : ''}</span></div>`).join('');
+  $('title').textContent = e.title; $('intro').textContent = e.intro; $('path').innerHTML = esc(e.path) + ' ' + `<a href="${esc(SOURCES[e.pathSource][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[e.pathSource][0])}">Source</a>`; $('warn').textContent = e.warning;
+  $('sum').innerHTML = (e.totals || []).map(k => `<div><b>${total(e, k)}</b><span>${LABEL[k]}${e.unit[k] ? ` (${e.unit[k]})` : ''}</span></div>`).concat((e.facts || []).map(([n, t, x]) => `<div><b>${n}</b><span>${t}</span><a href="${esc(SOURCES[x][1])}" target="_blank" rel="noopener" title="${esc(SOURCES[x][0])}">Source</a></div>`)).join('');
   for (const b of $('events').children) b.setAttribute('aria-pressed', b.dataset.k === e.id);
   $('metrics').innerHTML = e.metrics.map(k => `<button type="button" data-k="${k}">${LABEL[k]}</button>`).join('');
-  if (pin) pin.remove(); pin = null;
-  if (e.marker) pin = L.marker([e.marker.lat, e.marker.lng], {icon: L.divIcon({className: 'pin', iconAnchor: [7, 7]}), interactive: false, keyboard: false})
-    .bindTooltip(esc(e.marker.label), {permanent: true, direction: 'right', offset: [8, 0]}).addTo(map);
   $('table').innerHTML = `<tr><th>${e.map ? 'District' : 'State'}</th>` + (e.rows || e.metrics).map(k => `<th>${LABEL[k]}</th>`).join('') + '</tr>'
     + names.filter(rec).map(n => `<tr><th>${esc(n)}</th>${(e.rows || e.metrics).map(k => `<td>${esc(text(n, k))}</td>`).join('')}</tr>`).join('');
   paint(); show(picked);
@@ -300,7 +377,7 @@ $('events').innerHTML = '<button type="button" data-k="">World map</button>' + E
 $('events').hidden = EVENTS.length < 2;
 $('events').onclick = e => { const b = e.target.closest('button'); if (b) b.dataset.k ? open(EVENTS.find(x => x.id === b.dataset.k)) : home(); };
 $('metrics').onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; paint(); show(picked); } };
-home(); sizer.observe($('map'));
-setTimeout(() => Object.keys(FILES).forEach(k => get(k).catch(() => {})), 1500);
+home(true); sizer.observe($('map'));
+setTimeout(() => Object.keys(FILES).forEach(k => get(k).then(levels, () => {})), 600);
 }
 </script></body></html>
