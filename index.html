@@ -252,12 +252,40 @@ const target = () => {
   return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
 };
 const fit = () => { const t = target(); map.setView(t.center, t.zoom, {animate: false}); };
-// Fly there smoothly, or jump for people who ask their device for less motion. Inside another page the first view opens fitted at once; the buttons then fly as usual.
-async function fly(t = target()) {
-  const c = $('map').classList;
-  if (still.matches || embed && !document.documentElement.matches('.shown')) { map.setView(t.center, t.zoom, {animate: false}); return; }
-  c.add('flying');
-  await new Promise(done => { map.once('moveend', done); setTimeout(done, 3000); map.flyTo(t.center, t.zoom, {duration: 1.3, easeLinearity: .3}); });
+// Fly there smoothly, or jump for people who ask their device for less motion. Inside another page the first view opens fitted at once.
+// Between two cyclones the map zooms out, moves across and zooms in again. A slow computer takes a little longer, but it never skips a part.
+let landed = () => {}, trip = 0, busy = false; // true while a flight is being prepared or is on its way
+const frame = () => new Promise(r => { requestAnimationFrame(r); setTimeout(r, 200); });
+async function fly(to) {
+  const mine = ++trip, gone = () => mine !== trip;
+  if (still.matches || embed && !document.documentElement.matches('.shown')) { to = to || target(); map.setView(to.center, to.zoom, {animate: false}); return; }
+  busy = true; map.stop(); landed(); $('map').classList.add('flying');
+  await frame(); await frame(); // the page finds its new size first
+  if (gone()) return false; // a newer flight has taken over
+  const t = to || target(), z0 = map.getZoom(), a = map.project(map.getCenter(), z0), b = map.project(t.center, z0), size = map.getSize();
+  // The path of van Wijk and Nuij, the same one Leaflet uses, with a deeper zoom out for short trips.
+  const w0 = Math.max(size.x, size.y), w1 = w0 * map.getZoomScale(z0, t.zoom), u = b.distanceTo(a) || 1, R = 2.0164, rho = 1.42;
+  const r = i => { const k = (w1 * w1 - w0 * w0 + (i ? -1 : 1) * R * R * u * u) / (2 * (i ? w1 : w0) * R * u), q = Math.sqrt(k * k + 1) - k; return q < 1e-9 ? -18 : Math.log(q); };
+  const r0 = r(0), S = (r(1) - r0) / rho, short = Math.abs(t.zoom - z0) < 2.5 && u > w0 * .15, dip = short ? 1 : 0, time = short ? 2200 : 1800;
+  const ease = x => (1 - Math.cos(Math.PI * x)) / 2;
+  await new Promise(done => {
+    let past = 0, last = 0; const over = landed = () => { map.off('dragstart', over); done(); };
+    map.on('dragstart', over); setTimeout(over, 9000);
+    map._moveStart(true, false);
+    const step = now => {
+      if (gone()) return over();
+      past += last ? Math.min(now - last, 50) : 0; last = now;
+      if (past >= time) { map._move(t.center, t.zoom)._moveEnd(true); return over(); }
+      const e = ease(past / time), d = S * e, way = w0 * (Math.cosh(r0) * Math.tanh(r0 + rho * d) - Math.sinh(r0)) / R;
+      const zoom = map.getScaleZoom(w0 / (w0 * Math.cosh(r0) / Math.cosh(r0 + rho * d)), z0) - dip * Math.sin(Math.PI * e) ** 2;
+      map._flyToFrame = requestAnimationFrame(step);
+      map._move(map.unproject(a.add(b.subtract(a).multiplyBy(way / u)), z0), zoom, {flyTo: true});
+    };
+    map._flyToFrame = requestAnimationFrame(step);
+  });
+  if (gone()) return false; // a newer flight has taken over
+  busy = false;
+  if (!to && !map.dragging.moving()) { const n = target(); if (Math.abs(n.zoom - t.zoom) > .05) fit(); } // the map changed size on the way
 }
 map.on('zoomend', () => {
   const z = map.getZoom(), c = $('map').classList;
@@ -266,7 +294,7 @@ map.on('zoomend', () => {
   tidy(); levels();
 });
 map.getPane('overlayPane').insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--land)"/><rect width="2" height="6" style="fill:var(--c2)"/></pattern></defs></svg>');
-const sizer = new ResizeObserver(() => { const w = $('map').offsetWidth; map.invalidateSize(); cover(); if (w !== wide || map.getZoom() < map.options.minZoom) { wide = w; fit(); } });
+const sizer = new ResizeObserver(() => { const w = $('map').offsetWidth; if (busy) { map.invalidateSize({pan: false}); cover(); wide = w; return; } map.invalidateSize(); cover(); if (w !== wide || map.getZoom() < map.options.minZoom) { wide = w; fit(); } });
 let wide;
 let pin, sign;
 
@@ -383,8 +411,8 @@ function marks(e) {
 }
 async function near(e, x) {
   const mine = turn;
-  await fly(map._getBoundsCenterZoom(L.latLngBounds(e.slides.map(s => [s.lat, s.lng])), {paddingTopLeft: [narrow.matches ? 76 : 40, 56], paddingBottomRight: [narrow.matches ? 90 : 90, 60]}));
-  if (mine !== turn) return;
+  const there = await fly(map._getBoundsCenterZoom(L.latLngBounds(e.slides.map(s => [s.lat, s.lng])), {paddingTopLeft: [narrow.matches ? 76 : 40, 56], paddingBottomRight: [narrow.matches ? 90 : 90, 60]}));
+  if (there === false || mine !== turn) return;
   $('map').classList.remove('flying'); tidy();
   if (x) x.m.openPopup();
 }

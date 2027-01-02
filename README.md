@@ -8,7 +8,7 @@ A web map of the impact of two cyclones in 2025, district by district: Cyclone D
 I researched and compiled the original district data, and developed interactive Felt-based impact and response maps for cyclone events across India and Sri Lanka, including Cyclone Montha, integrating spatial and text-based data to show damage and response.
 
 ## How I built the data
-1. **Collected:** I compiled the original district-wise figures for each cyclone, such as deaths, people affected, damaged homes and crops.
+1. **Collected:** For each cyclone, I compiled quantitative and qualitative data by district from official reports and news stories, such as deaths, people affected, damaged homes and crops, and designed the map.
 2. **Filtered:** in India, only districts with a published impact figure are shown. Where a figure was not published, the map says "No data" or lists it as not published.
 3. **Checked:** the figures shown were compared with official reports and news reports, and each one links to its source.
 4. **Mapped:** the figures were joined to district boundaries, and the storm paths, landfall points and main landslides were added.
