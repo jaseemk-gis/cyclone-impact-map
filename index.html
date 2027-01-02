@@ -64,7 +64,7 @@ path.st.on{stroke:var(--ink)!important;stroke-width:3!important}
 summary{color:var(--act);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:1000px){main{display:block;height:auto;min-height:0}#map{height:50vh;min-height:360px}#sum{gap:6px}#sum>div{padding:7px 10px}#sum b{font-size:18px}#sum span{font-size:13px}#back{bottom:64px}body:not(.world) .leaflet-right .leaflet-control-zoom{margin-bottom:66px}#part1,#how{display:none}.part{border:0;margin:0;padding:14px 0 0}.leaflet-bottom.leaflet-right{right:auto;left:0}.leaflet-bottom.leaflet-right .leaflet-control{float:left;margin-left:10px}.leaflet-bottom.leaflet-right .leaflet-control-attribution{margin-left:0}main>#sum,main>#key,main>#marks,main>#rank,main>#layers,main>#cards,main>#levels{margin:0;background:var(--bg);padding:16px}aside,#side{margin:0;border-radius:0;box-shadow:none;max-height:none;padding:16px}.top{margin:-16px -16px 0;padding:16px}.set{flex-wrap:nowrap;overflow-x:auto;padding:3px;align-items:center}.set button{flex:none;padding:0 12px}.bar{gap:6px}.key{margin-top:8px;padding-top:8px}.keys{display:flex;flex-wrap:wrap;gap:2px 14px}.key span{min-height:26px;gap:7px}.key i{height:16px}.key em{margin:0}}
 /* Map only, for showing inside another page: add ?embed=1 to the address. */
-#mini{display:none}.embed,.embed body{height:100%;overflow:hidden}.embed :is(#side,aside,section,#back,main>:not(.hold)){display:none!important}.embed main,.embed body.world main{display:block;height:100%;min-height:0}.embed .hold{display:flex;flex-direction:column;height:100%}.embed #map{flex:1;height:auto;min-height:0}
+#mini{display:none}.embed:not(.shown){background:#0d0f13}.embed:not(.shown) body{visibility:hidden}.embed,.embed body{height:100%;overflow:hidden}.embed :is(#side,aside,section,#back,main>:not(.hold)){display:none!important}.embed main,.embed body.world main{display:block;height:100%;min-height:0}.embed .hold{display:flex;flex-direction:column;height:100%}.embed #map{flex:1;height:auto;min-height:0}
 .embed .leaflet-control-container .leaflet-bottom.leaflet-right{left:auto;right:0}.embed body .leaflet-right .leaflet-control-zoom.leaflet-control-zoom.leaflet-control-zoom{margin:60px 10px 0 0}.embed .leaflet-control-attribution.leaflet-control{display:none;max-width:min(300px,80vw);padding:8px 10px;border-radius:8px;margin:0 10px 8px 0}.embed .credits .leaflet-control-attribution.leaflet-control{display:block}
 .embed body #mini{order:1;display:flex;align-items:center;gap:6px 14px;min-height:52px;background:var(--bg);padding:6px 10px;font-size:13px;line-height:1.25}#mini b{flex:0 1 auto}#mini div{display:flex;gap:2px;margin-left:auto}#mini div span{width:38px;color:var(--soft)}#mini i{display:block;height:10px;border:1px solid var(--edge)}#mini .un{width:auto;margin-left:8px;white-space:nowrap}#mini button{min-height:40px;min-width:40px;padding:0;border-radius:50%;flex:none}
 @media(max-width:430px){.embed body #mini{font-size:12px;gap:6px 8px}#mini div span{width:29px}#mini .un{margin-left:5px}}
@@ -132,6 +132,7 @@ const name1 = k => ev.labels && ev.labels[k] || nameOf(having(k)[0], k);
 
 const ask = new URLSearchParams(location.search), embed = ask.get('embed') === '1';
 document.documentElement.classList.toggle('embed', embed);
+if (embed) setTimeout(() => document.documentElement.classList.add('shown'), 5000); // in case the districts do not load
 const narrow = matchMedia('(max-width:1000px)');
 const touch = matchMedia('(hover: none)').matches;
 const map = L.map('map', {zoomSnap: .1, maxZoom: 9, maxBoundsViscosity: 1, attributionControl: true, zoomControl: false, renderer: L.svg({padding: .6})});
@@ -251,10 +252,10 @@ const target = () => {
   return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
 };
 const fit = () => { const t = target(); map.setView(t.center, t.zoom, {animate: false}); };
-// Fly there smoothly, or jump for people who ask their device for less motion.
+// Fly there smoothly, or jump for people who ask their device for less motion. Inside another page it opens on the fitted view at once.
 async function fly(t = target()) {
   const c = $('map').classList;
-  if (still.matches) { map.setView(t.center, t.zoom, {animate: false}); return; }
+  if (still.matches || embed) { map.setView(t.center, t.zoom, {animate: false}); return; }
   c.add('flying');
   await new Promise(done => { map.once('moveend', done); setTimeout(done, 3000); map.flyTo(t.center, t.zoom, {duration: 1.3, easeLinearity: .3}); });
 }
@@ -447,7 +448,7 @@ $('pick').onchange = e => { picked = e.target.value; show(picked); };
 $('metrics').onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; paint(); show(picked); } };
 home(true); sizer.observe($('map'));
 $('mini').onclick = e => { if (e.target.closest('button')) $('map').classList.toggle('credits'); };
-if (embed) open(ALL.find(e => e.id === ask.get('cyclone')) || ALL.find(e => e.id === 'ditwah'));
+if (embed) open(ALL.find(e => e.id === ask.get('cyclone')) || ALL.find(e => e.id === 'ditwah')).then(() => setTimeout(() => { map.invalidateSize({pan: false}); fit(); document.documentElement.classList.add('shown'); }, 80)); // fitted once more when the frame has its final size, before it is seen
 setTimeout(() => Object.keys(FILES).forEach(k => get(k).then(levels, () => {})), 600);
 }
 </script></body></html>
