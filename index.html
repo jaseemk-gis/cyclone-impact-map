@@ -252,10 +252,10 @@ const target = () => {
   return {zoom, center: map._limitCenter(L.latLng(18, narrow.matches ? 92 : 80), zoom, L.latLngBounds(EDGE))};
 };
 const fit = () => { const t = target(); map.setView(t.center, t.zoom, {animate: false}); };
-// Fly there smoothly, or jump for people who ask their device for less motion. Inside another page it opens on the fitted view at once.
+// Fly there smoothly, or jump for people who ask their device for less motion. Inside another page the first view opens fitted at once; the buttons then fly as usual.
 async function fly(t = target()) {
   const c = $('map').classList;
-  if (still.matches || embed) { map.setView(t.center, t.zoom, {animate: false}); return; }
+  if (still.matches || embed && !document.documentElement.matches('.shown')) { map.setView(t.center, t.zoom, {animate: false}); return; }
   c.add('flying');
   await new Promise(done => { map.once('moveend', done); setTimeout(done, 3000); map.flyTo(t.center, t.zoom, {duration: 1.3, easeLinearity: .3}); });
 }
@@ -448,7 +448,7 @@ $('pick').onchange = e => { picked = e.target.value; show(picked); };
 $('metrics').onclick = e => { const b = e.target.closest('button'); if (b) { metric = b.dataset.k; paint(); show(picked); } };
 home(true); sizer.observe($('map'));
 $('mini').onclick = e => { if (e.target.closest('button')) $('map').classList.toggle('credits'); };
-if (embed) open(ALL.find(e => e.id === ask.get('cyclone')) || ALL.find(e => e.id === 'ditwah')).then(() => setTimeout(() => { map.invalidateSize({pan: false}); fit(); document.documentElement.classList.add('shown'); }, 80)); // fitted once more when the frame has its final size, before it is seen
+if (embed) open(ALL.find(e => e.id === ask.get('cyclone')) || ALL.find(e => e.id === 'ditwah')).then(() => setTimeout(() => { if (document.documentElement.matches('.shown')) return; map.invalidateSize({pan: false}); fit(); document.documentElement.classList.add('shown'); }, 80)); // fitted once more when the frame has its final size, before it is seen
 setTimeout(() => Object.keys(FILES).forEach(k => get(k).then(levels, () => {})), 600);
 }
 </script></body></html>
